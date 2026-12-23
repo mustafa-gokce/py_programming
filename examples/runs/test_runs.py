@@ -10,3 +10,8 @@ class TestRuns(unittest.TestCase):
     def test_no_runs(self) -> None:
         self.assertEqual(runs.get_average([]), 0.0)
         self.assertEqual(runs.get_best([]), 0.0)
+
+    def test_fastest(self) -> None:
+        times = [15.2, 14.6, 14.9, 14.1]
+        self.assertEqual(runs.get_fastest(times=times, count=3), [14.1, 14.6, 14.9])
+        self.assertEqual(times, [15.2, 14.6, 14.9, 14.1])

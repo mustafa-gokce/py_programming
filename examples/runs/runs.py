@@ -1,5 +1,5 @@
 """
-Show the number, the average, the best and the slowest of the times of some runs.
+Show the number, the average, the best and the slowest of the times of some runs, and sort them.
 """
 
 
@@ -23,15 +23,29 @@ def get_best(times: list[float]) -> float:
     return min(times)
 
 
+def get_fastest(times: list[float], count: int) -> list[float]:
+    """
+    Get the count shortest of the times, the shortest first, and leave the list as it is.
+    """
+    # sorted returns a new list, so times keeps its order
+    ordered = sorted(times)
+    return ordered[:count]
+
+
 def main() -> None:
     """
-    Print the number of runs, their average, the best time and the slowest time.
+    Print the number of runs, their average, best and slowest time, the fastest three and all times from slow to fast.
     """
     times = [15.2, 14.6, 14.9, 14.1]
     print(f"Runs: {len(times)}")
     print(f"Average: {get_average(times):.1f} s")
     print(f"Best: {get_best(times)} s")
     print(f"Slowest: {max(times)} s")
+    print(f"Fastest three: {get_fastest(times=times, count=3)}")
+
+    # sort changes the list itself and returns None, so it stands on a line of its own
+    times.sort(reverse=True)
+    print(f"Slowest first: {times}")
 
 
 if __name__ == "__main__":
