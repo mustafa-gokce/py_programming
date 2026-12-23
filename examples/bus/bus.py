@@ -6,7 +6,7 @@ Show the stops of a bus line.
 def main() -> None:
     """
     Print the first, the second and the last stop, and the number of stops.
-    Then change the line, and make a list for the night bus.
+    Then change the line and print it with numbers, and make a list for the night bus.
     """
     stops = ["Station", "Library", "Market", "School", "Hospital"]
 
@@ -28,13 +28,21 @@ def main() -> None:
     closed_stop = "School"
     if closed_stop in stops:
         stops.remove(closed_stop)
-    print(f"Stops now: {stops}")
+
+    # enumerate gives pairs of number and stop, here counted from 1
+    print("Stops now:")
+    for number, stop in enumerate(stops, start=1):
+        print(f"{number}. {stop}")
 
     # the night bus starts with an empty list and gets its stops one by one
     night_stops = []
     night_stops.append("Station")
     night_stops.append("Hospital")
-    print(f"Night stops: {night_stops}")
+
+    # no number is needed here, so for alone is enough
+    print("Night stops:")
+    for stop in night_stops:
+        print(stop)
 
 
 if __name__ == "__main__":
