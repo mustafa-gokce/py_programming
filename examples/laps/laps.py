@@ -1,8 +1,9 @@
-# input returns a string, also when you type digits
+LAP_LENGTH = 4  # kilometres
+
+# input returns a string, but the calculation needs a number
 answer = input("How many laps? ")
+lap_count = int(answer)
 
-# int makes a whole number from the string
-laps = int(answer)
-
-# one lap is four kilometres long
-print(f"Distance: {laps * 4} km")
+# calculate the distance of all laps and show it
+distance = lap_count * LAP_LENGTH
+print(f"Distance: {distance} km")
