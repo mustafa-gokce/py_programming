@@ -6,6 +6,7 @@ Translates a typed word into Morse code with a dictionary.
 
 ```
 python morse.py
+python -m unittest
 ```
 
 ## Output
