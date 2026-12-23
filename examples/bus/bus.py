@@ -6,7 +6,7 @@ Show the stops of a bus line.
 def main() -> None:
     """
     Print the first, the second and the last stop, and the number of stops.
-    Then change the line and print it with numbers, and make a list for the night bus.
+    Then change the line, print it with numbers and in parts, and make a list for the night bus.
     """
     stops = ["Station", "Library", "Market", "School", "Hospital"]
 
@@ -33,6 +33,19 @@ def main() -> None:
     print("Stops now:")
     for number, stop in enumerate(stops, start=1):
         print(f"{number}. {stop}")
+
+    # this slice starts at index 1 and stops before index 4
+    print(f"Next three stops: {stops[1:4]}")
+
+    # without a start it begins with the first value, without an end it goes to the last
+    print(f"First two stops: {stops[:2]}")
+    print(f"Last two stops: {stops[-2:]}")
+
+    # an end behind the last value is no error, the slice has what is there
+    print(f"From the third stop: {stops[2:99]}")
+
+    # a slice is a new list, so the line still has all its stops
+    print(f"All stops: {stops}")
 
     # the night bus starts with an empty list and gets its stops one by one
     night_stops = []
