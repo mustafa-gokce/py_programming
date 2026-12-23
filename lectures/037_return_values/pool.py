@@ -3,7 +3,7 @@ LITRES_PER_MINUTE = 20  # the flow of our garden hose
 MINUTES_PER_HOUR = 60  # turns minutes into hours
 
 
-def get_volume(length, width, depth):
+def get_volume(length: float, width: float, depth: float) -> float:
     # depth must not be below zero, return ends the function at once
     if depth < 0:
         return 0
