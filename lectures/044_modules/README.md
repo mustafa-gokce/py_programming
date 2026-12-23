@@ -12,5 +12,6 @@ python summary.py
 ## Output
 
 ```
-1 file, 3 folders
+Number of files: 4
+4 files, 3 folders
 ```
