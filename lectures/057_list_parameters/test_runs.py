@@ -22,3 +22,7 @@ class TestRuns(unittest.TestCase):
         times = [15.2, 14.6, 14.9, 14.1]
         self.assertEqual(runs.get_fastest(times=times, count=3), [14.1, 14.6, 14.9])
         self.assertEqual(times, [15.2, 14.6, 14.9, 14.1])
+
+    def test_runs_of_zero_seconds_are_left_out(self) -> None:
+        times = [15.2, 0.0, 0.0, 14.1]
+        self.assertEqual(runs.get_valid(times), [15.2, 14.1])

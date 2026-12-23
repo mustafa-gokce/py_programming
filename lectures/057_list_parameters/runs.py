@@ -38,6 +38,19 @@ def get_fastest(times: list[float], count: int) -> list[float]:
     return sorted_times[:count]
 
 
+def get_valid(times: list[float]) -> list[float]:
+    """
+    Get the times in a new list, without 0, which stands for a run without a time.
+    """
+    valid_times: list[float] = []
+    for seconds in times:
+        if seconds != 0:
+            valid_times.append(seconds)
+
+    # expose the times of the real runs
+    return valid_times
+
+
 def main() -> None:
     """
     Print the number of runs, their average, the best time and the slowest time.
