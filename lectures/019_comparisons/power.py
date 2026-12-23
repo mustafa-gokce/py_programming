@@ -1,14 +1,12 @@
 LOW_CHARGE = 20  # percent, only a charge below it is low
-FULL_CHARGE = 100  # percent
 
-# set the charge in percent, change it to try another value
-charge = 15
+# ask for the charge, the comparison needs a number
+charge = int(input("Battery charge in percent: "))
 
-# compare the charge, = assigns a value and == compares two
-low = charge < LOW_CHARGE
-full = charge == FULL_CHARGE
+# warn the user, the indented lines need a true condition
+if charge < LOW_CHARGE:
+    print("Warning: the battery is low.")
+    print("Please connect the charger.")
 
-# show the charge and the results of the two comparisons
+# show the charge in both cases, this line is not indented
 print(f"Charge: {charge} percent")
-print(f"Battery low: {low}")
-print(f"Battery full: {full}")
