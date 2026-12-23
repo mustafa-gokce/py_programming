@@ -1,6 +1,6 @@
 # Lists
 
-Adds stops to the list of a bus line, removes one and fills a second list.
+Changes the list of a bus line and prints it with a loop, one stop on each line.
 
 ## Run
 
@@ -15,6 +15,14 @@ First stop: Station
 Second stop: Library
 Last stop: Hospital
 Stops: 5
-Stops now: ['Station', 'Library', 'Museum', 'Market', 'Hospital', 'Harbour']
-Night stops: ['Station', 'Hospital']
+Stops now:
+1. Station
+2. Library
+3. Museum
+4. Market
+5. Hospital
+6. Harbour
+Night stops:
+Station
+Hospital
 ```
