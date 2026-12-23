@@ -2,10 +2,24 @@
 Show the stops of a bus line.
 """
 
+CLOSED_STOP = "School"  # stop that is taken out of the line
+
+
+def print_night_stops() -> None:
+    """
+    Print the stops of the night bus.
+    """
+    # create an empty list, then add the stops one by one
+    night_stops = []
+    night_stops.append("Station")
+    night_stops.append("Hospital")
+    print(f"Night stops: {night_stops}")
+
 
 def main() -> None:
     """
     Print the first, the second and the last stop, and the number of stops.
+    Then change the line, and print the stops of the night bus.
     """
     stops = ["Station", "Library", "Market", "School", "Hospital"]
 
@@ -18,6 +32,20 @@ def main() -> None:
 
     # show the number of stops, len counts the values
     print(f"Stops: {len(stops)}")
+
+    # add one stop at the end and one before index 2
+    stops.append("Harbour")
+    stops.insert(2, "Museum")
+
+    # remove the closed stop, a missing value would be an error
+    if CLOSED_STOP in stops:
+        stops.remove(CLOSED_STOP)
+
+    # show the changed line
+    print(f"Stops now: {stops}")
+
+    # show the night bus, it has a list of its own
+    print_night_stops()
 
 
 if __name__ == "__main__":
