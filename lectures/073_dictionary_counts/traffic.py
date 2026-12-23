@@ -20,9 +20,14 @@ def get_counts(vehicles: tuple[str, ...]) -> dict[str, int]:
 
 def main() -> None:
     """
-    Count the vehicles of today and print the dictionary.
+    Count the vehicles of today and print the counts as a table.
     """
-    print(get_counts(TODAY_VEHICLES))
+    counts = get_counts(TODAY_VEHICLES)
+    print(f"{'Vehicle':<8}{'Count':>5}")
+
+    # show the counts, sorted brings the vehicles into alphabetical order
+    for vehicle, count in sorted(counts.items()):
+        print(f"{vehicle:<8}{count:>5}")
 
 
 if __name__ == "__main__":
