@@ -1,11 +1,12 @@
 # Lists
 
-Changes the list of a bus line and prints it with a loop, one stop on each line.
+Changes the list of a bus line, prints it with a loop and takes parts of it with slices.
 
 ## Run
 
 ```
 python bus.py
+python -m unittest
 ```
 
 ## Output
@@ -22,6 +23,11 @@ Stops now:
 4. Market
 5. Hospital
 6. Harbour
+Next three stops: ['Library', 'Museum', 'Market']
+First two stops: ['Station', 'Library']
+Last two stops: ['Hospital', 'Harbour']
+From the third stop: ['Museum', 'Market', 'Hospital', 'Harbour']
+All stops: ['Station', 'Library', 'Museum', 'Market', 'Hospital', 'Harbour']
 Night stops:
 Station
 Hospital
