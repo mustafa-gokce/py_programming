@@ -1,8 +1,9 @@
-def show_alarm():
-    print("Alarm: smoke detected!")
+def show_alarm(sensor, times):
+    for number in range(1, times + 1):
+        print(f"{sensor}: smoke alarm {number} of {times}")
     print("Please check the room.")
 
 
-# each call runs the body of the function, from its first line to its last
-show_alarm()
-show_alarm()
+# the first argument is assigned to sensor, the second one to times
+show_alarm("Cellar", 3)
+show_alarm("Kitchen", 1)
