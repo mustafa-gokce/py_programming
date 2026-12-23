@@ -13,13 +13,17 @@ def print_night_stops() -> None:
     night_stops = []
     night_stops.append("Station")
     night_stops.append("Hospital")
-    print(f"Night stops: {night_stops}")
+
+    # show one stop on each line, no number is needed
+    print("Night stops:")
+    for stop in night_stops:
+        print(stop)
 
 
 def main() -> None:
     """
     Print the first, the second and the last stop, and the number of stops.
-    Then change the line, and print the stops of the night bus.
+    Then change the line and print it with numbers, and print the stops of the night bus.
     """
     stops = ["Station", "Library", "Market", "School", "Hospital"]
 
@@ -41,8 +45,10 @@ def main() -> None:
     if CLOSED_STOP in stops:
         stops.remove(CLOSED_STOP)
 
-    # show the changed line
-    print(f"Stops now: {stops}")
+    # show the stops with their numbers, enumerate counts from 1
+    print("Stops now:")
+    for number, stop in enumerate(stops, start=1):
+        print(f"{number}. {stop}")
 
     # show the night bus, it has a list of its own
     print_night_stops()
