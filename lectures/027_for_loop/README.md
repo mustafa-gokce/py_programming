@@ -1,6 +1,6 @@
 # The for loop with range
 
-Calculates the push-ups of each day of a training week with a `for` loop.
+Calculates the push-ups of each day of a training week and their total with a `for` loop.
 
 ## Run
 
@@ -18,4 +18,5 @@ Day 4: 25 push-ups
 Day 5: 30 push-ups
 Day 6: 35 push-ups
 Day 7: 40 push-ups
+Week: 175 push-ups
 ```
