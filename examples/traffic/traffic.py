@@ -16,10 +16,15 @@ def get_counts(vehicles: list[str]) -> dict[str, int]:
 
 def main() -> None:
     """
-    Count the vehicles of a short list and print the dictionary.
+    Count the vehicles of a short list and print the counts as a table.
     """
     vehicles = ["car", "bus", "car", "bike", "car", "bus"]
-    print(get_counts(vehicles))
+    counts = get_counts(vehicles)
+    print(f"{'Vehicle':<8}{'Count':>5}")
+
+    # without sorted, the rows keep the order in which the vehicles were first counted
+    for vehicle, count in sorted(counts.items()):
+        print(f"{vehicle:<8}{count:>5}")
 
 
 if __name__ == "__main__":
