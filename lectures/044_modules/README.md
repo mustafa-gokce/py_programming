@@ -8,7 +8,11 @@ The function stands in the module `plural.py`, which `summary.py` imports.
 ```
 python summary.py
 python plural.py
+python check.py
 ```
+
+`check.py` compares two results with the expected texts.
+It prints nothing when both are right.
 
 ## Output
 
