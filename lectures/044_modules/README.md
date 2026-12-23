@@ -7,6 +7,7 @@ The function stands in the module `plural.py`, which `summary.py` imports.
 
 ```
 python summary.py
+python plural.py
 ```
 
 ## Output
@@ -14,4 +15,9 @@ python summary.py
 ```
 Number of files: 4
 4 files, 3 folders
+```
+
+```
+Number of apples: 1
+1 apple
 ```
