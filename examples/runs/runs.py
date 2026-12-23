@@ -32,6 +32,17 @@ def get_fastest(times: list[float], count: int) -> list[float]:
     return ordered[:count]
 
 
+def get_valid(times: list[float]) -> list[float]:
+    """
+    Get the times without the runs of 0 seconds, in a new list.
+    """
+    valid: list[float] = []
+    for seconds in times:
+        if seconds != 0:
+            valid.append(seconds)
+    return valid
+
+
 def main() -> None:
     """
     Print the number of runs, their average, best and slowest time, the fastest three and all times from slow to fast.
