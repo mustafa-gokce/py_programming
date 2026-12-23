@@ -10,29 +10,46 @@ MAXIMUM_SECOND_FACTOR = 9  # largest number behind the x
 # set the seed, every run asks the same questions
 random.seed(SEED)
 
-# create the count before the loop, right answers add to it
-right_count = 0
 
-# iterate over the questions, each one has two new numbers
-for question_number in range(1, QUESTION_COUNT + 1):
-    first_number = random.randint(MINIMUM_FIRST_FACTOR, MAXIMUM_FIRST_FACTOR)
-    second_number = random.randint(MINIMUM_SECOND_FACTOR, MAXIMUM_SECOND_FACTOR)
-
-    # ask again until the input is a whole number
+def ask_number(question: str) -> int:
+    """
+    Ask until the input is a whole number, and return the number.
+    """
     while True:
-        answer = input(f"Question {question_number}: {first_number} x {second_number} = ")
         try:
-            number = int(answer)
-            break
+            return int(input(question))
         except ValueError:
             print("Please type a whole number.")
 
-    # check the answer, only a right one is counted
+
+def ask_question(question_number: int) -> bool:
+    """
+    Ask one multiplication and get whether the answer is right.
+    """
+    first_number = random.randint(MINIMUM_FIRST_FACTOR, MAXIMUM_FIRST_FACTOR)
+    second_number = random.randint(MINIMUM_SECOND_FACTOR, MAXIMUM_SECOND_FACTOR)
+    question = f"Question {question_number}: {first_number} x {second_number} = "
+
+    # check the answer, a right one ends the function
+    number = ask_number(question)
     if number == first_number * second_number:
         print("Right.")
+        return True
+
+    # notify the user, only a wrong answer comes this far
+    print(f"Wrong, it is {first_number * second_number}.")
+
+    # expose the wrong answer
+    return False
+
+
+# create the count before the loop, right answers add to it
+right_count = 0
+
+# iterate over the questions, only a right answer is counted
+for question_number in range(1, QUESTION_COUNT + 1):
+    if ask_question(question_number):
         right_count += 1
-    else:
-        print(f"Wrong, it is {first_number * second_number}.")
 
 # show the count, this line is not indented and runs once
 print(f"Right answers: {right_count} of {QUESTION_COUNT}")
