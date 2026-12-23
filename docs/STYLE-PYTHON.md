@@ -20,10 +20,8 @@ The table is complete from the start, so it also names programs and files that o
 | L039, type hints | P-401 | `examples/flight`, `examples/coffee`, `examples/contact`, `examples/laps`, `examples/download`, `examples/power`, `examples/wind`, `examples/heating`, `examples/film`, `examples/kettle`, `examples/vowels`, `examples/confirm`, `examples/asking`, `examples/coin`, `examples/tiles`, `examples/alarm`, `examples/pool` |
 | L041, keyword arguments | P-406 | `examples/hike`, `examples/visits` |
 | L043, the docstring of a function | P-403 | `examples/order`, `examples/training` |
-| L046, own modules and the main guard | P-203, P-204, P-205 | `examples/arithmetic`, `examples/plural` |
+| L046, own modules and the main guard | P-203, P-204, P-205 | `examples/arithmetic` |
 | L049, unittest | P-907 | `examples/plural/check.py` |
-
-`examples/plural` is written in L044 and gets its main guard in L046: that lecture takes it out of the table. No other row changes.
 
 ## Where we differ from PEP 8
 
