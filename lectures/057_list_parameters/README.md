@@ -16,4 +16,6 @@ Runs: 4
 Average: 14.7 s
 Best: 14.1 s
 Slowest: 15.2 s
+Fastest three: [14.1, 14.6, 14.9]
+Slowest first: [15.2, 14.9, 14.6, 14.1]
 ```
