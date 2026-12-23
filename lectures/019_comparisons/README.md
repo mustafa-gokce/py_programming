@@ -1,6 +1,6 @@
 # Comparisons and if
 
-Compares the charge of a battery with two limits and prints `True` or `False`.
+Asks for the charge of a battery and warns when it is low.
 
 ## Run
 
@@ -11,7 +11,8 @@ python power.py
 ## Output
 
 ```
-Charge: 15 percent
-Battery low: True
-Battery full: False
+Battery charge in percent: 12
+Warning: the battery is low.
+Please connect the charger.
+Charge: 12 percent
 ```
