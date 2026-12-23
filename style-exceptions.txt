@@ -5,3 +5,4 @@
 lectures/052_test_first/roman.py P-705 each number is the value of the letters beside it
 lectures/054_lists/bus.py P-402 the hint of an empty list comes in L057
 lectures/054_lists T-110 the parts of main become functions when a function can get a list
+lectures/057_list_parameters/runs.py P-608 the next step of the program sorts the times
