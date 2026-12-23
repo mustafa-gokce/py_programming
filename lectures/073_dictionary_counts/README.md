@@ -12,5 +12,8 @@ python -m unittest
 ## Output
 
 ```
-{'car': 3, 'bus': 2, 'bike': 1}
+Vehicle Count
+bike        1
+bus         2
+car         3
 ```
