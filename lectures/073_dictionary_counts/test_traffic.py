@@ -13,3 +13,9 @@ class TestTraffic(unittest.TestCase):
 
     def test_empty_road_has_no_counts(self) -> None:
         self.assertEqual(traffic.get_counts(()), {})
+
+    def test_new_kind_is_missing_in_the_old_ones(self) -> None:
+        vehicles = ("car", "bike", "bike")
+        old_vehicles = ("car", "truck")
+        new_kinds = traffic.get_new_kinds(vehicles=vehicles, old_vehicles=old_vehicles)
+        self.assertEqual(new_kinds, {"bike"})
