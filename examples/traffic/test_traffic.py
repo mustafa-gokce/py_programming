@@ -9,3 +9,7 @@ class TestTraffic(unittest.TestCase):
 
     def test_empty_list(self) -> None:
         self.assertEqual(traffic.get_counts([]), {})
+
+    def test_new_kinds(self) -> None:
+        new_kinds = traffic.get_new_kinds(today=["car", "bike", "bike"], yesterday=["car", "truck"])
+        self.assertEqual(new_kinds, {"bike"})
