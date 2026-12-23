@@ -51,6 +51,18 @@ def get_valid(times: list[float]) -> list[float]:
     return valid_times
 
 
+def get_range(times: list[float]) -> tuple[float, float]:
+    """
+    Get the shortest and the longest time in seconds, 0.0 for both when there are no runs.
+    """
+    # times must not be empty, min and max need at least one value
+    if not times:
+        return 0.0, 0.0
+
+    # expose both times, the comma makes a tuple of them
+    return min(times), max(times)
+
+
 def main() -> None:
     """
     Print the number of runs, their average, the best time and the slowest time.
@@ -60,7 +72,8 @@ def main() -> None:
     print(f"Runs: {len(times)}")
     print(f"Average: {get_average(times):.1f} s")
     print(f"Best: {get_best(times)} s")
-    print(f"Slowest: {max(times)} s")
+    fastest_time, slowest_time = get_range(times)
+    print(f"Range: {fastest_time} s to {slowest_time} s")
     print(f"Fastest three: {get_fastest(times=times, count=3)}")
 
     # sort the list itself from slow to fast, sort returns None
