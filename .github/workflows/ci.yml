@@ -1,0 +1,55 @@
+name: ci
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  schedule:
+    - cron: '0 21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # the commit before this change; empty for the daily run and for a run by hand, which test everything
+  BASE: ${{ github.event_name == 'push' && github.event.before || github.event_name == 'pull_request' && github.event.pull_request.base.sha || '' }}
+
+defaults:
+  run:
+    # the same shell on every system, also on Windows
+    shell: bash
+
+jobs:
+  test:
+    name: Python ${{ matrix.version }} on ${{ matrix.system }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # the oldest Python of the course
+          - { version: '3.12', system: Linux, runner: ubuntu-24.04 }
+          # the newest Python of the course, the one in the videos
+          - { version: '3.15', system: Linux, runner: ubuntu-24.04 }
+          - { version: '3.15', system: Windows, runner: windows-latest }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.version }}
+      - run: python tools/build.py --changed-since "$BASE"
+
+  style:
+    name: Style
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.15'
+      - run: python tools/check_style.py

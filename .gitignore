@@ -1,0 +1,28 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Files that the programs of the course write
+settings.json
+data/
+results.json
+report.html
+mess/
+shopping.json
+votes.json
+chores.json
+
+# Virtual environments
+.venv/
+venv/
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# System files
+Thumbs.db
+
+# Patches
+*.patch
