@@ -3,3 +3,5 @@
 # The path is a file or a folder. The rule is a number of docs/STYLE-PYTHON.md, several rules have a comma between them.
 # A program that is only older than a rule does not stand here, but in the table "When a rule starts" of the style sheet.
 lectures/052_test_first/roman.py P-705 each number is the value of the letters beside it
+lectures/054_lists T-110 the parts of main become functions when a function can get a list
+lectures/054_lists/bus.py P-608 the next lecture changes the list of the stops
