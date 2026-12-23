@@ -2,7 +2,7 @@ LITRES_PER_CUBIC_METRE = 1000
 LITRES_PER_MINUTE = 20  # the flow of our garden hose
 
 
-def get_volume(length, width, depth):
+def get_volume(length: float, width: float, depth: float) -> float:
     # return ends the function at once, so a depth below zero never reaches the last line
     if depth < 0:
         return 0
