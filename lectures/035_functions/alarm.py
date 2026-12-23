@@ -1,4 +1,4 @@
-def show_alarm(sensor, alarm_count):
+def show_alarm(sensor: str, alarm_count: int) -> None:
     for number in range(1, alarm_count + 1):
         print(f"{sensor}: smoke alarm {number} of {alarm_count}")
     print("Please check the room.")
