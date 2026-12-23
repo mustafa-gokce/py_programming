@@ -1,6 +1,6 @@
 # Lists
 
-Shows some stops of a bus line and their number, the stops stand in a list.
+Adds stops to the list of a bus line, removes one and fills a second list.
 
 ## Run
 
@@ -15,4 +15,6 @@ First stop: Station
 Second stop: Library
 Last stop: Hospital
 Stops: 5
+Stops now: ['Station', 'Library', 'Museum', 'Market', 'Hospital', 'Harbour']
+Night stops: ['Station', 'Hospital']
 ```
