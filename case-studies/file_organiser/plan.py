@@ -10,6 +10,7 @@ import pathlib
 FOLDERS = {".jpg": "pictures", ".pdf": "documents", ".txt": "documents", ".mp3": "music"}
 
 OTHER_FOLDER = "other"  # for an extension that is not in the table
+LOG_NAME = "tidy-log.json"  # record of the moves, in the sorted folder
 
 
 @dataclasses.dataclass(frozen=True)
@@ -48,7 +49,7 @@ def create_plan(folder: pathlib.Path) -> list[Move]:
 
     # iterate over the sorted paths, iterdir promises no order
     for path in sorted(folder.iterdir()):
-        if path.is_file():
+        if path.is_file() and path.name != LOG_NAME:
             target = folder / get_kind(path) / get_month(path) / path.name
             moves.append(Move(source=path, target=target))
 

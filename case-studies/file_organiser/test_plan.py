@@ -67,3 +67,9 @@ class TestPlan(unittest.TestCase):
 
             # the file must still be there, and nothing else
             self.assertEqual(list(folder.iterdir()), [path])
+
+    def test_create_plan_leaves_out_the_log(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            folder = pathlib.Path(directory)
+            (folder / plan.LOG_NAME).write_text("[]", encoding="utf-8")
+            self.assertEqual(plan.create_plan(folder), [])
