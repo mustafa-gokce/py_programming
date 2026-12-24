@@ -1,6 +1,6 @@
 # Word game
 
-Guess a hidden word of five letters with one guess.
+Guess a hidden word of five letters with six guesses.
 `PLAN.txt` has the rules and the steps.
 
 ## Run
@@ -13,7 +13,11 @@ python -m unittest
 ## Output
 
 ```
-Your guess: plant
-Marks:      .?.?.
-No.
+Your guess: mel
+Please type 5 letters.
+Your guess: melon
+Marks:      ?+?++
+Your guess: lemon
+Marks:      +++++
+Right! Guesses: 2
 ```
