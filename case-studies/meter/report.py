@@ -1,27 +1,35 @@
 """
-Report the electricity used in each month and in total, from the readings of a meter in meter.csv.
+Report the electricity used in each month and in total, from the readings of a meter in a CSV file.
 The report also lists the invalid rows of the file.
 """
 
+import argparse
 import pathlib
 
 import months
+import pages
 import readings
 
 
 def main() -> None:
     """
-    Print the valid readings and bad rows of meter.csv, and the consumption of each month.
+    Print the table of the months of the file that the command names, then its bad rows.
     """
-    all_readings, problems = readings.read_readings(pathlib.Path("meter.csv"))
+    parser = argparse.ArgumentParser(description="Report the electricity used in each month.")
+    parser.add_argument("file", help="CSV file with the columns day and kwh")
+    arguments = parser.parse_args()
+
+    # the name of the file comes from the command, not from the program
+    all_readings, problems = readings.read_readings(pathlib.Path(arguments.file))
     print(f"valid readings: {len(all_readings)}")
+
+    # the table is built as one string and printed here
+    totals = months.get_months(all_readings)
+    print(pages.get_text(totals))
 
     # each message names the line of a bad row
     for problem in problems:
         print(problem)
-
-    # one entry for each month: year and month, then the units used
-    print(months.get_months(all_readings))
 
 
 if __name__ == "__main__":
