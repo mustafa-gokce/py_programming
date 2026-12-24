@@ -4,6 +4,7 @@ Serve the shopping list as a web page, for one person on this computer.
 
 import http.server
 import pathlib
+import urllib.parse
 
 import page
 import store
@@ -41,6 +42,30 @@ class ShoppingHandler(http.server.BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
+
+    def do_POST(self) -> None:
+        """
+        Add the item from the form, then send the browser back to the page.
+        """
+        if self.path != "/add":
+            self.send_response(404)
+            self.end_headers()
+            return
+
+        # the browser says how many bytes it sends, and read must not wait for more
+        length = int(self.headers["Content-Length"])
+        form = self.rfile.read(length).decode("utf-8")
+
+        # each name has a list of values, and an empty field has no entry at all
+        fields = urllib.parse.parse_qs(form)
+        item = fields.get("item", [""])[0]
+        shopping_list = store.ShoppingList(LIST_PATH)
+        shopping_list.add(item)
+
+        # after 303 the browser requests the page with GET, so a reload does not send the form again
+        self.send_response(303)
+        self.send_header("Location", "/")
+        self.end_headers()
 
     def log_request(self, code: int | str = "-", size: int | str = "-") -> None:
         """
