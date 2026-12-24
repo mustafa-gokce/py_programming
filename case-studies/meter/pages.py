@@ -12,10 +12,11 @@ def get_text(totals: dict[str, int]) -> str:
     lines = ["month    units"]
     total = 0
     for month, units in totals.items():
-        # :>5 puts the number at the right end of a column that is 5 wide
-        bar = "#" * (units // UNITS_PER_MARK)
-        lines.append(f"{month}  {units:>5}  {bar}")
         total += units
+        bar = "#" * (units // UNITS_PER_MARK)
+
+        # :>5 puts the number at the right end of a column that is 5 wide
+        lines.append(f"{month}  {units:>5}  {bar}")
 
     # the reader can compare the total with the meter
     lines.append(f"total    {total:>5}")
