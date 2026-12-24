@@ -22,6 +22,18 @@ def get_free_path(target: pathlib.Path) -> pathlib.Path:
     return path
 
 
+def load_log(log_path: pathlib.Path) -> list[list[str]]:
+    """
+    Load the moves of the log file, or an empty list when there is no log yet.
+    """
+    if not log_path.is_file():
+        return []
+
+    # expose the moves of the file
+    with open(log_path, encoding="utf-8") as file:
+        return json.load(file)
+
+
 def save_log(log_path: pathlib.Path, log: list[list[str]]) -> None:
     """
     Save the moves in the log file, each one as the old and the new path.
@@ -35,7 +47,7 @@ def apply(moves: list[plan.Move], log_path: pathlib.Path) -> None:
     Create the folders of the plan, move each file there and write the move into the log.
     """
     folder = log_path.parent
-    log: list[list[str]] = []
+    log = load_log(log_path)
     for move in moves:
         # create the folder, parents=True also creates the one above
         move.target.parent.mkdir(parents=True, exist_ok=True)
@@ -58,8 +70,7 @@ def undo(log_path: pathlib.Path) -> int:
         return 0
 
     # read the moves of the log
-    with open(log_path, encoding="utf-8") as file:
-        log = json.load(file)
+    log = load_log(log_path)
 
     # iterate over the moves, their paths start at the folder of the log
     folder = log_path.parent

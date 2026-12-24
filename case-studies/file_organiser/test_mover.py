@@ -102,3 +102,32 @@ class TestMover(unittest.TestCase):
             # delete it and expect that no file comes back
             target.unlink()
             self.assertEqual(mover.undo(log_path), 0)
+
+    def test_undo_brings_back_the_files_of_two_runs(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            # sort a first file
+            folder = pathlib.Path(directory)
+            log_path = folder / plan.LOG_NAME
+            (folder / "notes.txt").write_text("call the bank\n", encoding="utf-8")
+            mover.apply(moves=plan.create_plan(folder), log_path=log_path)
+
+            # sort a second file in a run of its own
+            (folder / "shopping.txt").write_text("milk\n", encoding="utf-8")
+            mover.apply(moves=plan.create_plan(folder), log_path=log_path)
+
+            # both files must come back
+            self.assertEqual(mover.undo(log_path), 2)
+
+    def test_log_is_empty_after_each_undo(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            # write a file
+            folder = pathlib.Path(directory)
+            (folder / "notes.txt").write_text("call the bank\n", encoding="utf-8")
+            log_path = folder / plan.LOG_NAME
+
+            # sort and undo two times, the number of files is not needed here
+            for run in range(2):
+                with self.subTest(run=run):
+                    mover.apply(moves=plan.create_plan(folder), log_path=log_path)
+                    _ = mover.undo(log_path)
+                    self.assertEqual(log_path.read_text(encoding="utf-8"), "[]")
