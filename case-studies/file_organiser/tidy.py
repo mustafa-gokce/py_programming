@@ -1,12 +1,53 @@
 """
-Start of a program that sorts the files of a folder by type and month.
+Show a plan that sorts the files of a folder into folders by type and month.
 """
+
+import argparse
+import pathlib
+
+import plan
+
+
+def create_parser() -> argparse.ArgumentParser:
+    """
+    Create the parser that reads the folder and the options of the command.
+    """
+    parser = argparse.ArgumentParser(
+        description="Sort the files of a folder by type and month.",
+    )
+    parser.add_argument("folder", help="the folder to sort")
+    parser.add_argument(
+        "--apply",
+        action="store_true",
+        help="move the files, not only show the plan",
+    )
+
+    # expose the parser
+    return parser
 
 
 def main() -> None:
     """
-    Do nothing yet, the plan comes first.
+    Print the plan for a folder, and move nothing without --apply.
     """
+    parser = create_parser()
+    arguments = parser.parse_args()
+
+    # folder must exist
+    folder = pathlib.Path(arguments.folder)
+    if not folder.is_dir():
+        # warn the user
+        warning_message = f"{folder} is not a folder"
+        parser.error(warning_message)
+
+    # print the plan, relative_to leaves out the folder at the start
+    moves = plan.create_plan(folder)
+    for move in moves:
+        print(f"{move.source.name:<12} -> {move.target.relative_to(folder)}")
+
+    # moving must be asked for, it changes files
+    if not arguments.apply:
+        print("Nothing was moved. Add --apply to move the files.")
 
 
 if __name__ == "__main__":
