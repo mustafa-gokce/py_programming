@@ -62,3 +62,21 @@ class TestMover(unittest.TestCase):
             mover.apply(moves=[plan.Move(source=path, target=target)], log_path=log_path)
             target.unlink()
             self.assertEqual(mover.undo(log_path), 0)
+
+    def test_undo_brings_back_the_files_of_two_runs(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            log_path = pathlib.Path(folder) / plan.LOG_NAME
+            (pathlib.Path(folder) / "notes.txt").write_text("call the bank\n", encoding="utf-8")
+            mover.apply(moves=plan.make_plan(pathlib.Path(folder)), log_path=log_path)
+            (pathlib.Path(folder) / "shopping.txt").write_text("milk\n", encoding="utf-8")
+            mover.apply(moves=plan.make_plan(pathlib.Path(folder)), log_path=log_path)
+            self.assertEqual(mover.undo(log_path), 2)
+
+    def test_log_is_empty_after_each_undo(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            (pathlib.Path(folder) / "notes.txt").write_text("call the bank\n", encoding="utf-8")
+            log_path = pathlib.Path(folder) / plan.LOG_NAME
+            for _ in range(2):
+                mover.apply(moves=plan.make_plan(pathlib.Path(folder)), log_path=log_path)
+                mover.undo(log_path)
+                self.assertEqual(log_path.read_text(encoding="utf-8"), "[]")
