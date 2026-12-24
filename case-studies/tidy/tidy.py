@@ -5,6 +5,7 @@ Sort the files of a folder into folders by type and month.
 import argparse
 import pathlib
 
+import mover
 import plan
 
 
@@ -28,6 +29,8 @@ def main() -> None:
     # moving changes files, so it has to be asked for
     if not arguments.apply:
         print("Nothing was moved. Add --apply to move the files.")
+        return
+    mover.apply(moves)
 
 
 if __name__ == "__main__":
