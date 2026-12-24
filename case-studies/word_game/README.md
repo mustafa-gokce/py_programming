@@ -2,7 +2,7 @@
 
 Guess a hidden word of five letters with six guesses.
 `PLAN.txt` has the rules and the steps.
-The words stand in `words.txt`.
+The words stand in `words.txt`, and the result of each game goes into `results.json`.
 
 ## Run
 
