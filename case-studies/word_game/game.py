@@ -3,10 +3,8 @@ Word game: guess the hidden word.
 """
 
 import marks
+import settings
 import wordlist
-
-SECRET = "lemon"  # hidden word, the same in every run
-MAXIMUM_GUESS_COUNT = 6  # guesses in one game
 
 
 def ask_guess(length: int) -> str:
@@ -29,7 +27,7 @@ def play(secret: str) -> int:
     """
     Play one game and get the number of guesses, or 0 when the word is not found.
     """
-    for number in range(1, MAXIMUM_GUESS_COUNT + 1):
+    for number in range(1, settings.MAXIMUM_GUESS_COUNT + 1):
         guess = ask_guess(len(secret))
         print(f"Marks:      {marks.get_marks(secret=secret, guess=guess)}")
 
@@ -47,10 +45,10 @@ def play(secret: str) -> int:
 
 def main() -> None:
     """
-    Play one game with a fixed hidden word.
+    Play one game with a random hidden word.
     """
     # play one game, its number of guesses is not kept
-    _ = play(SECRET)
+    _ = play(wordlist.choose_word())
 
 
 if __name__ == "__main__":

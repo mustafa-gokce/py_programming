@@ -2,7 +2,5 @@
 #   path rule reason
 # The path is a file or a folder. The rule is a number of docs/STYLE-PYTHON.md, several rules have a comma between them.
 # A program that is only older than a rule does not stand here, but in the table "When a rule starts" of the style sheet.
-case-studies/word_game/game.py P-611 settings.py comes in L086, when the word is random
-case-studies/word_game/wordlist.py P-611 settings.py comes in L086, when the word is random
 lectures/052_test_first/roman.py P-705 each number is the value of the letters beside it
 lectures/061_mutable_defaults/basket.py P-412 a new list in the place of None is the subject of the lecture
