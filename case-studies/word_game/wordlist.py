@@ -7,9 +7,6 @@ import random
 
 import settings
 
-WORD_FILE = pathlib.Path("words.txt")  # one word on each line
-WORD_LENGTH = 5  # letters, other words are left out
-
 
 def get_problem(guess: str, length: int) -> str:
     """
@@ -36,12 +33,12 @@ def load_words(path: pathlib.Path) -> list[str]:
         # iterate over the lines, an empty one is a bad guess too
         for line in file:
             word = line.strip().lower()
-            if not get_problem(guess=word, length=WORD_LENGTH):
+            if not get_problem(guess=word, length=settings.WORD_LENGTH):
                 words.append(word)
 
     # there must be a word
     if not words:
-        warning_message = f"no word of {WORD_LENGTH} letters in {path}"
+        warning_message = f"no word of {settings.WORD_LENGTH} letters in {path}"
         raise ValueError(warning_message)
 
     # expose the words
@@ -52,4 +49,4 @@ def choose_word() -> str:
     """
     Choose one of the words in the file.
     """
-    return random.choice(load_words(WORD_FILE))
+    return random.choice(load_words(settings.WORD_FILE))

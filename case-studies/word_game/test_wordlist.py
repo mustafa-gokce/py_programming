@@ -29,7 +29,7 @@ class TestWordlist(unittest.TestCase):
     def test_chosen_word_is_in_the_list(self) -> None:
         random.seed(SEED)
         word = wordlist.choose_word()
-        self.assertIn(word, wordlist.load_words(wordlist.WORD_FILE))
+        self.assertIn(word, wordlist.load_words(settings.WORD_FILE))
 
     def test_bad_lines_are_skipped(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
