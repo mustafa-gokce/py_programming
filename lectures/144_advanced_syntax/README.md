@@ -1,7 +1,7 @@
 # Advanced syntax
 
 Shows forms of Python that you meet in the code of other people.
-The newest one is `logged.py`, a function with a decorator.
+The newest one is `commands.py`, a choice with `match`.
 
 ## Run
 
@@ -10,14 +10,16 @@ python imports.py
 python short.py
 python turns.py
 python logged.py
+python commands.py
 python -m unittest
 ```
 
 ## Output
 
-`python logged.py` prints a line before the call:
+`python commands.py` gives the same answer with `match` and with `if`:
 
 ```
-calling get_total
-total: 10.0
+command: add milk
+match: add milk to the list
+if: add milk to the list
 ```
