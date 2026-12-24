@@ -2,6 +2,7 @@
 Plan into which folder each file goes, by its type and month.
 """
 
+import dataclasses
 import datetime
 import pathlib
 
@@ -9,6 +10,16 @@ import pathlib
 FOLDERS = {".jpg": "pictures", ".pdf": "documents", ".txt": "documents", ".mp3": "music"}
 
 OTHER_FOLDER = "other"  # for an extension that is not in the table
+
+
+@dataclasses.dataclass(frozen=True)
+class Move:
+    """
+    Move of one file, from its place now to the place where it belongs.
+    """
+
+    source: pathlib.Path  # where the file is now
+    target: pathlib.Path  # where the file belongs
 
 
 def get_kind(path: pathlib.Path) -> str:
@@ -27,3 +38,19 @@ def get_month(path: pathlib.Path) -> str:
 
     # expose the year and the month
     return f"{change_time:%Y-%m}"
+
+
+def create_plan(folder: pathlib.Path) -> list[Move]:
+    """
+    Create one move for each file of a folder, and leave the files where they are.
+    """
+    moves: list[Move] = []
+
+    # iterate over the sorted paths, iterdir promises no order
+    for path in sorted(folder.iterdir()):
+        if path.is_file():
+            target = folder / get_kind(path) / get_month(path) / path.name
+            moves.append(Move(source=path, target=target))
+
+    # expose the plan, no file has moved
+    return moves
