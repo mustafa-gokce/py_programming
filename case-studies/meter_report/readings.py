@@ -1,9 +1,11 @@
 """
-Turn one row of the meter file into a reading with a day and a value.
+Read the meter file: a valid row becomes a reading, a bad row becomes a message.
 """
 
+import csv
 import dataclasses
 import datetime
+import pathlib
 
 
 @dataclasses.dataclass(frozen=True)
@@ -30,3 +32,28 @@ def parse_row(row: list[str]) -> Reading:
 
     # expose the reading
     return Reading(day=day, value=value)
+
+
+def read_readings(path: pathlib.Path) -> tuple[list[Reading], list[str]]:
+    """
+    Read the readings of the file, and collect a message for each row that is wrong.
+    """
+    all_readings: list[Reading] = []
+    problems: list[str] = []
+
+    # open the file, csv asks for newline=""
+    with open(path, encoding="utf-8", newline="") as file:
+        reader = csv.reader(file)
+
+        # leave out the first row, it holds the names of the columns
+        next(reader)
+
+        # iterate over the rows, the data starts at line 2
+        for number, row in enumerate(reader, start=2):
+            try:
+                all_readings.append(parse_row(row))
+            except ValueError as error:
+                problems.append(f"line {number}: {error}")
+
+    # expose both lists, the caller decides about the problems
+    return all_readings, problems
