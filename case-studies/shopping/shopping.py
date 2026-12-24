@@ -3,13 +3,15 @@ Serve the shopping list as a web page, for one person on this computer.
 """
 
 import http.server
+import pathlib
+
+import page
+import store
 
 # only programs on this computer can reach this address
 HOST = "127.0.0.1"
 PORT = 8000
-
-# the page is only a heading for now
-PAGE = "<h1>Shopping list</h1>"
+LIST_PATH = pathlib.Path("shopping.json")
 
 
 class ShoppingHandler(http.server.BaseHTTPRequestHandler):
@@ -29,8 +31,11 @@ class ShoppingHandler(http.server.BaseHTTPRequestHandler):
             self.end_headers()
             return
 
+        # the file is read for each request, so the page shows what is saved now
+        shopping_list = store.ShoppingList(LIST_PATH)
+
         # the length of the response is counted in bytes, not in characters
-        body = PAGE.encode("utf-8")
+        body = page.get_page(shopping_list.items).encode("utf-8")
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
