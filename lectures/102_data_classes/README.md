@@ -1,6 +1,6 @@
 # Data classes
 
-Reads the concerts of `concerts.csv` as objects and lists them by day and by price.
+Lists the concerts of `concerts.csv` by day and by price, and the names of the bands.
 
 ## Run
 
@@ -29,4 +29,8 @@ By price, highest first:
 2027-06-05  16.00  in  35 days  Quiet Engine
 2027-06-19  15.00  in  49 days  Paper Kites
 2027-05-29  12.00  in  28 days  Silver Maple
+All bands:
+['Northern Lights', 'Blue Harbor', 'Paper Kites', 'Salt, Sand and Sea', 'The Night Trains', 'Silver Maple', 'Open Window', 'Quiet Engine']
+Bands below 20.00:
+['Northern Lights', 'Paper Kites', 'The Night Trains', 'Silver Maple', 'Quiet Engine']
 ```
