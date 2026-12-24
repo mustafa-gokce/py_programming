@@ -13,6 +13,8 @@ python -m unittest
 
 ## Output
 
+The third game, with the statistics of all three:
+
 ```
 Your guess: lemon
 Marks:      ??...
@@ -21,6 +23,13 @@ Marks:      +++.?
 Your guess: plate
 Marks:      +++++
 Right! Guesses: 3
+Games: 3, lost: 1
+1 |
+2 |
+3 |##
+4 |
+5 |
+6 |
 ```
 
 The word is chosen by chance, so your game is a different one.
