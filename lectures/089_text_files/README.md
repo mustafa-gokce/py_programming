@@ -1,6 +1,6 @@
 # Text files
 
-Writes the packing list of a journey into the file `packing.txt`.
+Reads the packing list of a journey from `packing.txt` and shows it.
 
 ## Run
 
@@ -11,7 +11,7 @@ python packing.py
 ## Output
 
 ```
-saved in packing.txt
+1 passport
+3 warm socks
+1 rain jacket
 ```
-
-After it `packing.txt` holds three lines.
