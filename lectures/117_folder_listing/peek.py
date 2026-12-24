@@ -1,8 +1,9 @@
 """
-List what is in a folder and count the extensions of its files.
+List what is in a folder, with the month and size of each file, and count the extensions.
 """
 
 import argparse
+import datetime
 import pathlib
 
 
@@ -19,18 +20,29 @@ def get_extensions(folder: pathlib.Path) -> dict[str, int]:
     return extensions
 
 
+def get_facts(path: pathlib.Path) -> str:
+    """
+    Get the month of the last change and the size of a file.
+    """
+    # read the time and the size, one call of stat gives both
+    details = path.stat()
+
+    # turn the time into a date, it counts the seconds since 1970
+    change_time = datetime.datetime.fromtimestamp(details.st_mtime)
+
+    # expose the month and the size
+    return f"{change_time:%Y-%m}  {details.st_size:>3} bytes"
+
+
 def get_line(path: pathlib.Path) -> str:
     """
-    Get the line of a folder, or the line of a file with the parts of its path.
+    Get the line of a folder, or the line of a file with its facts.
     """
     if path.is_dir():
         return f"folder  {path.name}"
 
-    # take the path apart, the file itself is not opened
-    parts = f"stem {path.stem}, suffix {path.suffix}, parent {path.parent}"
-
     # expose the line of the file
-    return f"file    {path.name}: {parts}"
+    return f"file    {path.name:<12} {get_facts(path)}"
 
 
 def main() -> None:

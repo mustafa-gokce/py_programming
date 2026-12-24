@@ -1,7 +1,9 @@
 """
-Test the count of the file extensions and the line of each path.
+Test the count of the file extensions, and the line of each path with its facts.
 """
 
+import datetime
+import os
 import pathlib
 import tempfile
 import unittest
@@ -29,12 +31,27 @@ class TestPeek(unittest.TestCase):
             # expect the number of files for each extension
             self.assertEqual(peek.get_extensions(path), {".jpg": 2, ".txt": 1})
 
-    def test_get_line_tells_a_folder_from_a_file(self) -> None:
-        # a folder must have only its name
+    def test_get_facts_shows_month_and_size(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
-            path = pathlib.Path(folder)
-            self.assertEqual(peek.get_line(path), f"folder  {path.name}")
+            # write a file of six bytes
+            path = pathlib.Path(folder) / "list.txt"
+            path.write_text("bread\n", encoding="utf-8", newline="")
 
-        # a file must have the parts of its path
-        line = peek.get_line(pathlib.Path("trip/list.txt"))
-        self.assertEqual(line, "file    list.txt: stem list, suffix .txt, parent trip")
+            # set its last change to March 2026
+            seconds = datetime.datetime(year=2026, month=3, day=15, hour=12).timestamp()
+            os.utime(path, (seconds, seconds))
+
+            # expect the month and the size
+            self.assertEqual(peek.get_facts(path), "2026-03    6 bytes")
+
+    def test_get_line_tells_a_folder_from_a_file(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            # write a small file
+            folder_path = pathlib.Path(folder)
+            path = folder_path / "list.txt"
+            path.write_text("bread\n", encoding="utf-8")
+
+            # a folder must have only its name, a file its facts too
+            line = f"file    list.txt     {peek.get_facts(path)}"
+            self.assertEqual(peek.get_line(folder_path), f"folder  {folder_path.name}")
+            self.assertEqual(peek.get_line(path), line)
