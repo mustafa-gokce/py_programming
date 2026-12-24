@@ -6,8 +6,6 @@ import marks
 import results
 import wordlist
 
-MAXIMUM_GUESSES = 6
-
 
 def ask_guess(length: int) -> str:
     """
@@ -25,7 +23,7 @@ def play(secret: str) -> int:
     """
     Play one game and get the number of guesses, or 0 when the word is not found.
     """
-    for number in range(1, MAXIMUM_GUESSES + 1):
+    for number in range(1, results.MAXIMUM_GUESSES + 1):
         guess = ask_guess(len(secret))
         print(f"Marks:      {marks.get_marks(secret=secret, guess=guess)}")
         if guess == secret:
@@ -42,6 +40,7 @@ def main() -> None:
     all_results = results.load_results(results.RESULTS_FILE)
     all_results.append(play(wordlist.choose_word()))
     results.save_results(path=results.RESULTS_FILE, all_results=all_results)
+    print(results.get_summary(all_results))
 
 
 if __name__ == "__main__":
