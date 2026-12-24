@@ -3,10 +3,13 @@ Serve the shopping list as a web page, for one person on this computer.
 """
 
 import http.server
+import urllib.parse
 
 import page
 import settings
 import store
+
+LENGTH_KEY = "Content-Length"  # header with the number of bytes in a body
 
 
 class ShoppingHandler(http.server.BaseHTTPRequestHandler):
@@ -20,7 +23,7 @@ class ShoppingHandler(http.server.BaseHTTPRequestHandler):
         """
         Send the page for the path /, and the status 404 for every other path.
         """
-        if self.path != "/":
+        if self.path != page.PAGE_ROUTE:
             self.send_response(http.HTTPStatus.NOT_FOUND)
             self.end_headers()
             return
@@ -35,9 +38,36 @@ class ShoppingHandler(http.server.BaseHTTPRequestHandler):
         # send the status, the headers and the page
         self.send_response(http.HTTPStatus.OK)
         self.send_header("Content-Type", "text/html; charset=utf-8")
-        self.send_header("Content-Length", str(len(body)))
+        self.send_header(LENGTH_KEY, str(len(body)))
         self.end_headers()
         self.wfile.write(body)
+
+    def do_POST(self) -> None:
+        """
+        Add the item from the form, then send the browser back to the page.
+        """
+        if self.path != page.ADD_ROUTE:
+            self.send_response(http.HTTPStatus.NOT_FOUND)
+            self.end_headers()
+            return
+
+        # read the form, without its length read would wait for more bytes
+        length = int(self.headers[LENGTH_KEY])
+        form = self.rfile.read(length).decode("utf-8")
+
+        # take the first value of the field, an empty one has no entry
+        fields = urllib.parse.parse_qs(form)
+        item = fields.get(page.ITEM_KEY, [""])[0]
+
+        # add the item to the saved list
+        shopping_list = store.ShoppingList(settings.LIST_PATH)
+        shopping_list.load()
+        shopping_list.add(item)
+
+        # send the browser back with GET, so a reload does not repeat the form
+        self.send_response(http.HTTPStatus.SEE_OTHER)
+        self.send_header("Location", page.PAGE_ROUTE)
+        self.end_headers()
 
     def log_request(self, code: int | str = "-", size: int | str = "-") -> None:
         """
