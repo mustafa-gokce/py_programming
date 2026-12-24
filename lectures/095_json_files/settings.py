@@ -12,22 +12,22 @@ NOTE_TEXT = "The settings of the program are in this folder.\n"  # content of th
 FIRST_SETTINGS = {"name": "guest", "colour": "blue", "font_size": 12}  # for the first run
 
 
-def load_settings() -> dict[str, str | int]:
+def load_settings(path: pathlib.Path) -> dict[str, str | int]:
     """
     Load the settings from the file.
     """
-    with open(SETTINGS_FILE, encoding="utf-8") as file:
+    with open(path, encoding="utf-8") as file:
         return json.load(file)
 
 
-def save_settings(values: dict[str, str | int]) -> None:
+def save_settings(path: pathlib.Path, values: dict[str, str | int]) -> None:
     """
     Save the settings in the file, and create its folder when it is missing.
     """
-    DATA_FOLDER.mkdir(exist_ok=True)
+    path.parent.mkdir(exist_ok=True)
 
     # write the settings, the folder is there
-    with open(SETTINGS_FILE, "w", encoding="utf-8") as file:
+    with open(path, "w", encoding="utf-8") as file:
         json.dump(values, file)
 
 
@@ -37,7 +37,7 @@ def main() -> None:
     """
     # load the settings, in the first run the file is missing
     try:
-        values = load_settings()
+        values = load_settings(SETTINGS_FILE)
     except FileNotFoundError:
         values = FIRST_SETTINGS
 
@@ -46,7 +46,7 @@ def main() -> None:
         print(f"{key}: {value}")
 
     # save the settings for the next run
-    save_settings(values)
+    save_settings(path=SETTINGS_FILE, values=values)
 
     # note must exist, it says what the folder is for
     if not NOTE_FILE.exists():
