@@ -2,7 +2,7 @@
 
 Guess a hidden word of five letters with six guesses.
 `PLAN.txt` has the rules and the steps.
-The ten words stand in `settings.py`.
+The words stand in `words.txt`.
 
 ## Run
 
@@ -15,10 +15,10 @@ python -m unittest
 
 ```
 Your guess: lemon
-Marks:      ?...?
-Your guess: stone
-Marks:      .?.+.
+Marks:      ??...
 Your guess: plant
+Marks:      +++.?
+Your guess: plate
 Marks:      +++++
 Right! Guesses: 3
 ```
