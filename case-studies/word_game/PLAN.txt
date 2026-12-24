@@ -22,3 +22,4 @@ Steps, the program runs after each one
 4. Six guesses, ask again after a bad one.
 5. Choose the hidden word from the list in words.txt.
 6. Save the result of each game in results.json.
+7. Show the statistics of all games after each game.
