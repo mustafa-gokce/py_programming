@@ -1,15 +1,15 @@
 """
-Read concerts from a CSV file and list them by day and by price.
+List the concerts of a CSV file, by day or by price, with an optional price limit.
 """
 
+import argparse
 import csv
 import dataclasses
 import datetime
+import math
 import pathlib
 
-CONCERTS_FILE = pathlib.Path("concerts.csv")  # in the folder of the program
 TODAY = datetime.date(2027, 5, 1)  # fixed, so that every run prints the same
-PRICE_LIMIT = 20.0  # euros, only cheaper concerts are listed
 
 
 @dataclasses.dataclass(frozen=True)
@@ -47,6 +47,17 @@ def get_day(concert: Concert) -> datetime.date:
     return concert.day
 
 
+def get_ordered_concerts(concerts: list[Concert], by_price: bool) -> list[Concert]:
+    """
+    Get the concerts in the order of their prices, or of their days.
+    """
+    if by_price:
+        return sorted(concerts, key=get_price)
+
+    # expose them by day
+    return sorted(concerts, key=get_day)
+
+
 def read_concerts(path: pathlib.Path) -> list[Concert]:
     """
     Read the concerts of a CSV file, one from each row below the header.
@@ -82,30 +93,39 @@ def print_concerts(concerts: list[Concert], today: datetime.date) -> None:
 
 def main() -> None:
     """
-    Read the concerts and print them by day, then by price with the highest first.
-    Then print the names of all bands, and of those with a low price.
+    Read the file that the command names and print its concerts, as the options ask.
     """
-    concerts = read_concerts(CONCERTS_FILE)
+    # describe the command, a name with dashes is an option
+    parser = argparse.ArgumentParser(description="List the concerts of a CSV file.")
+    parser.add_argument("file", help="CSV file with the columns band, day and price")
+    parser.add_argument(
+        "--below",
+        type=float,
+        default=math.inf,
+        metavar="PRICE",
+        help="only prices below PRICE",
+    )
+    parser.add_argument(
+        "--by-price",
+        action="store_true",
+        help="sort by price instead of by day",
+    )
+    arguments = parser.parse_args()
 
-    # sort by day, sorted calls get_day for each concert
-    concerts_by_day = sorted(concerts, key=get_day)
-    print("By day:")
-    print_concerts(concerts=concerts_by_day, today=TODAY)
+    # read the concerts, arguments.file holds the typed name
+    concerts = read_concerts(pathlib.Path(arguments.file))
 
-    # sort by price, reverse=True puts the highest one first
-    concerts_by_price = sorted(concerts, key=get_price, reverse=True)
-    print("By price, highest first:")
-    print_concerts(concerts=concerts_by_price, today=TODAY)
+    # choose the concerts, without --below the limit is infinity
+    chosen_concerts = [concert for concert in concerts if concert.price < arguments.below]
 
-    # collect all bands, the brackets build a new list
-    bands = [concert.band for concert in concerts]
-    print("All bands:")
-    print(bands)
+    # sort the concerts, --by-price becomes by_price
+    ordered_concerts = get_ordered_concerts(
+        concerts=chosen_concerts,
+        by_price=arguments.by_price,
+    )
 
-    # collect the cheap bands, if leaves out the other concerts
-    cheap_bands = [concert.band for concert in concerts if concert.price < PRICE_LIMIT]
-    print(f"Bands below {PRICE_LIMIT:.2f}:")
-    print(cheap_bands)
+    # show the concerts
+    print_concerts(concerts=ordered_concerts, today=TODAY)
 
 
 if __name__ == "__main__":
