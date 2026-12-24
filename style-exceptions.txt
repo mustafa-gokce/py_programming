@@ -3,6 +3,8 @@
 # The path is a file or a folder. The rule is a number of docs/STYLE-PYTHON.md, several rules have a comma between them.
 # A program that is only older than a rule does not stand here, but in the table "When a rule starts" of the style sheet.
 solutions/photo_renamer/plan.py P-610,P-611 the exercise uses the module of the file organiser as it is
+lectures/128_classes/battery.py P-805 the lecture writes the first __init__ by hand, the methods come in L129
+lectures/128_classes T-110 the first class has no method that a test can call
 lectures/102_data_classes T-110 the tests come with the folder tests, the subject of a later lecture
 lectures/095_json_files/test_settings.py T-111,T-116 the docstring of a class comes in L102 and setUp in L135, the class gets both there
 lectures/052_test_first/roman.py P-705 each number is the value of the letters beside it
