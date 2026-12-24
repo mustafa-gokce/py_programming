@@ -1,6 +1,7 @@
 # Meter report
 
 Reports the electricity used in each month, from the readings of a meter in `meter.csv`.
+`example.html` is a small page with such a table, open it in the browser.
 
 ## Run
 
