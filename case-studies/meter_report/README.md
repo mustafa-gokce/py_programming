@@ -1,6 +1,6 @@
 # Meter report
 
-Reads the readings of a meter from `meter.csv` and names the rows that are wrong.
+Calculates the electricity used in each month from the readings of a meter in `meter.csv`.
 
 ## Run
 
@@ -15,4 +15,5 @@ python -m unittest
 valid readings: 5
 line 6: invalid literal for int() with base 10: '17x5'
 line 8: a row needs a day and a value
+{'2027-01': 145, '2027-02': 130, '2027-03': 150}
 ```
