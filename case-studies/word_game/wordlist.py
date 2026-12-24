@@ -1,8 +1,10 @@
 """
-The words of the game: what a guess must look like.
+The words of the game: which one is hidden, and what a guess must look like.
 """
 
-LETTERS_MESSAGE = "Please use letters only."  # answer to a guess with other characters
+import random
+
+import settings
 
 
 def get_problem(guess: str, length: int) -> str:
@@ -14,7 +16,14 @@ def get_problem(guess: str, length: int) -> str:
 
     # guess must have only letters
     if not guess.isalpha():
-        return LETTERS_MESSAGE
+        return settings.LETTERS_MESSAGE
 
     # expose an empty string, the guess is valid
     return ""
+
+
+def choose_word() -> str:
+    """
+    Choose one of the words.
+    """
+    return random.choice(settings.WORDS)

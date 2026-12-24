@@ -2,11 +2,14 @@
 Test the words of the game.
 """
 
+import random
 import unittest
 
+import settings
 import wordlist
 
 LENGTH_MESSAGE = "Please type 5 letters."  # answer to a guess of another length
+SEED = 1  # the same choice in every run
 
 
 class TestWordlist(unittest.TestCase):
@@ -19,4 +22,9 @@ class TestWordlist(unittest.TestCase):
 
     def test_other_characters_are_refused(self) -> None:
         problem = wordlist.get_problem(guess="mel0n", length=5)
-        self.assertEqual(problem, wordlist.LETTERS_MESSAGE)
+        self.assertEqual(problem, settings.LETTERS_MESSAGE)
+
+    def test_chosen_word_is_in_the_list(self) -> None:
+        random.seed(SEED)
+        word = wordlist.choose_word()
+        self.assertIn(word, settings.WORDS)
