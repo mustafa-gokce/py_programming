@@ -1,5 +1,5 @@
 """
-Read concerts from a CSV file into records of a data class and count the days until each one.
+Read concerts from a CSV file into records of a data class and list them by day and by price.
 """
 
 import csv
@@ -27,6 +27,20 @@ def get_days_left(concert: Concert, today: datetime.date) -> int:
     return difference.days
 
 
+def get_price(concert: Concert) -> float:
+    """
+    Get the price of a ticket for a concert.
+    """
+    return concert.price
+
+
+def get_day(concert: Concert) -> datetime.date:
+    """
+    Get the day of a concert.
+    """
+    return concert.day
+
+
 def read_concerts(path: pathlib.Path) -> list[Concert]:
     """
     Read the concerts of a CSV file, one from each row below the header.
@@ -48,22 +62,33 @@ def read_concerts(path: pathlib.Path) -> list[Concert]:
     return concerts
 
 
+def print_concerts(concerts: list[Concert], today: datetime.date) -> None:
+    """
+    Print one line for each concert, in the order of the list.
+    """
+    for concert in concerts:
+        days_left = get_days_left(concert=concert, today=today)
+        print(f"{concert.day}  {concert.price:.2f}  in {days_left:>3} days  {concert.band}")
+
+
 def main() -> None:
     """
-    Read the concerts and print how many days are left until each one.
+    Read the concerts and print them by day, then by price with the highest first.
     """
     concerts = read_concerts(pathlib.Path("concerts.csv"))
 
     # a fixed day instead of the real one, so that every run prints the same
     today = datetime.date(2027, 5, 1)
 
-    # one line for each concert, with the year and the month of its day
-    for concert in concerts:
-        days_left = get_days_left(concert=concert, today=today)
-        print(f"{concert.band}: {days_left} days left, month {concert.day:%Y-%m}")
+    # sorted calls get_day for each concert and compares the days
+    by_day = sorted(concerts, key=get_day)
+    print("By day:")
+    print_concerts(concerts=by_day, today=today)
 
-    # the whole object of the fourth row, the one with commas in its name
-    print(concerts[3])
+    # reverse=True turns the order around, so the highest price comes first
+    by_price = sorted(concerts, key=get_price, reverse=True)
+    print("By price, highest first:")
+    print_concerts(concerts=by_price, today=today)
 
 
 if __name__ == "__main__":
