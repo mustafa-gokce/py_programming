@@ -34,16 +34,17 @@ class ShoppingList:
         """
         Add an item that is not on the list yet, and save the list.
         """
-        # the text must not be empty
-        if not text:
+        # the item must not be empty, the spaces at both ends are no part of it
+        item = text.strip()
+        if not item:
             return
 
         # the item must not be on the list yet
-        if text in self.items:
+        if item in self.items:
             return
 
-        # add the item without the spaces at its ends
-        self.items.append(text.strip())
+        # add the item
+        self.items.append(item)
         self._save()
 
     def remove(self, item: str) -> None:
