@@ -22,9 +22,15 @@ def read_lines(name: str) -> list[str]:
 
 def main() -> None:
     """
-    Print the packing list from the file packing.txt.
+    Print the packing list from the file packing.txt, or say that it is missing.
     """
-    for text in read_lines("packing.txt"):
+    # in try stands only the call that may fail
+    try:
+        lines = read_lines("packing.txt")
+    except FileNotFoundError:
+        print("The file packing.txt is missing.")
+        return
+    for text in lines:
         print(text)
 
 
