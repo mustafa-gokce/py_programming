@@ -1,10 +1,14 @@
 """
-Keep the settings of a user in the file settings.json.
+Keep the settings of a user in the file data/settings.json.
 """
 
 import json
+import pathlib
 
-SETTINGS_FILE = "settings.json"  # in the folder in which the program is started
+DATA_FOLDER = pathlib.Path("data")  # holds every file that the program writes
+SETTINGS_FILE = DATA_FOLDER / "settings.json"  # the values for the next run
+NOTE_FILE = DATA_FOLDER / "about.txt"  # says what the folder is for
+NOTE_TEXT = "The settings of the program are in this folder.\n"  # content of the note
 FIRST_SETTINGS = {"name": "guest", "colour": "blue", "font_size": 12}  # for the first run
 
 
@@ -18,8 +22,11 @@ def load_settings() -> dict[str, str | int]:
 
 def save_settings(values: dict[str, str | int]) -> None:
     """
-    Save the settings in the file.
+    Save the settings in the file, and create its folder when it is missing.
     """
+    DATA_FOLDER.mkdir(exist_ok=True)
+
+    # write the settings, the folder is there
     with open(SETTINGS_FILE, "w", encoding="utf-8") as file:
         json.dump(values, file)
 
@@ -40,6 +47,13 @@ def main() -> None:
 
     # save the settings for the next run
     save_settings(values)
+
+    # note must exist, it says what the folder is for
+    if not NOTE_FILE.exists():
+        NOTE_FILE.write_text(NOTE_TEXT, encoding="utf-8")
+
+    # show the note, it brings its own line end
+    print(NOTE_FILE.read_text(encoding="utf-8"), end="")
 
 
 if __name__ == "__main__":
