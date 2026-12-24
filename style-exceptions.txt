@@ -3,6 +3,7 @@
 # The path is a file or a folder. The rule is a number of docs/STYLE-PYTHON.md, several rules have a comma between them.
 # A program that is only older than a rule does not stand here, but in the table "When a rule starts" of the style sheet.
 solutions/photo_renamer/plan.py P-610,P-611 the exercise uses the module of the file organiser as it is
+case-studies/shopping_list T-110 the first step is only the server, which the browser checks
 lectures/102_data_classes T-110 the tests come with the folder tests, the subject of a later lecture
 lectures/052_test_first/roman.py P-705 each number is the value of the letters beside it
 lectures/061_mutable_defaults/basket.py P-412 a new list in the place of None is the subject of the lecture
