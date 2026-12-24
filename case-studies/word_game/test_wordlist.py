@@ -2,7 +2,9 @@
 Test the words of the game.
 """
 
+import pathlib
 import random
+import tempfile
 import unittest
 
 import settings
@@ -27,4 +29,17 @@ class TestWordlist(unittest.TestCase):
     def test_chosen_word_is_in_the_list(self) -> None:
         random.seed(SEED)
         word = wordlist.choose_word()
-        self.assertIn(word, settings.WORDS)
+        self.assertIn(word, wordlist.load_words(wordlist.WORD_FILE))
+
+    def test_bad_lines_are_skipped(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            path = pathlib.Path(folder) / "words.txt"
+            path.write_text("lemon\n\ncar\nlemons\n Melon \n", encoding="utf-8")
+            self.assertEqual(wordlist.load_words(path), ["lemon", "melon"])
+
+    def test_file_without_valid_word_is_refused(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            path = pathlib.Path(folder) / "words.txt"
+            path.write_text("car\n\nlemons\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                wordlist.load_words(path)
