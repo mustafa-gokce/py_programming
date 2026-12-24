@@ -48,8 +48,14 @@ def main() -> None:
     """
     Play one game with a random hidden word, and save its result.
     Show the statistics of all games at the end.
+    With a damaged results file no game starts, and the file stays as it is.
     """
-    all_results = results.load_results(settings.RESULTS_FILE)
+    try:
+        all_results = results.load_results(settings.RESULTS_FILE)
+    except ValueError as error:
+        # warn the user, the damaged file must not be overwritten
+        print(error)
+        return
 
     # play one game and save its result
     all_results.append(play(wordlist.choose_word()))
