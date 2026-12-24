@@ -1,13 +1,14 @@
 """
-Keep concerts as records of a data class and count the days until each one.
+Read concerts from a CSV file and count the days until each one.
 """
 
+import csv
 import dataclasses
 import datetime
+import pathlib
 
+CONCERTS_FILE = pathlib.Path("concerts.csv")  # in the folder of the program
 TODAY = datetime.date(2027, 5, 1)  # fixed, so that every run prints the same
-FIRST_DAY = datetime.date(2027, 7, 3)  # day of the first concert
-SECOND_DAY_TEXT = "2027-08-14"  # day of the second one, as a file would hold it
 
 
 @dataclasses.dataclass(frozen=True)
@@ -31,24 +32,42 @@ def get_days_left(concert: Concert, today: datetime.date) -> int:
     return difference.days
 
 
+def read_concerts(path: pathlib.Path) -> list[Concert]:
+    """
+    Read the concerts of a CSV file, one from each row below the header.
+    """
+    concerts: list[Concert] = []
+
+    # open the file, csv asks for newline=""
+    with open(path, encoding="utf-8", newline="") as file:
+        reader = csv.reader(file)
+
+        # leave out the first row, it holds the names of the columns
+        next(reader)
+
+        # create a concert from each row, all its values are strings
+        for row in reader:
+            day = datetime.date.fromisoformat(row[1])
+            concert = Concert(band=row[0], day=day, price=float(row[2]))
+            concerts.append(concert)
+
+    # expose the concerts
+    return concerts
+
+
 def main() -> None:
     """
-    Create two concerts and print how many days are left until each one.
+    Read the concerts and print how many days are left until each one.
     """
-    first_concert = Concert(band="Northern Lights", day=FIRST_DAY, price=18.5)
-
-    # read the second day from a text, the year stands first
-    second_day = datetime.date.fromisoformat(SECOND_DAY_TEXT)
-    second_concert = Concert(band="Blue Harbor", day=second_day, price=24.0)
+    concerts = read_concerts(CONCERTS_FILE)
 
     # iterate over the concerts, %Y-%m gives year and month
-    for concert in (first_concert, second_concert):
+    for concert in concerts:
         days_left = get_days_left(concert=concert, today=TODAY)
         print(f"{concert.band}: {days_left} days left, month {concert.day:%Y-%m}")
 
-    # show both objects, a data class knows how to print them
-    print(first_concert)
-    print(second_concert)
+    # show the whole fourth concert, its name has a comma
+    print(concerts[3])
 
 
 if __name__ == "__main__":
