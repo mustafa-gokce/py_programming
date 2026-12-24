@@ -1,7 +1,6 @@
 # Meter report
 
-Reads the readings of an electricity meter from `meter.csv`.
-Two rows of the file are wrong.
+Reads the readings of a meter from `meter.csv` and names the rows that are wrong.
 
 ## Run
 
@@ -12,15 +11,8 @@ python -m unittest
 
 ## Output
 
-The rows as they stand in the file, only the tests use `readings.py`:
-
 ```
-['day', 'kwh']
-['2027-01-01', '1200']
-['2027-01-31', '1345']
-['2027-02-14', '1510']
-['2027-02-28', '1640']
-['2027-03-15', '17x5']
-['2027-03-31', '1790']
-['2027-04-30', '1', '935']
+valid readings: 5
+line 6: invalid literal for int() with base 10: '17x5'
+line 8: a row needs a day and a value
 ```
