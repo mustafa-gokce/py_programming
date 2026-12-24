@@ -35,6 +35,20 @@ class TestChores(unittest.TestCase):
         late_day = datetime.date(2027, 4, 15)
         self.assertTrue(expr=self.chore.is_due(late_day), msg="the chore is late")
 
+    def test_mark_done_changes_only_the_named_chore(self) -> None:
+        # create a new chore with the same date
+        first_day = self.chore.last_done
+        new_chore = chores.Chore(name="Descale the kettle", days=90, last_done=first_day)
+
+        # mark the old one as done on 31 March
+        due_day = datetime.date(2027, 3, 31)
+        all_chores = [self.chore, new_chore]
+        chores.mark_done(all_chores=all_chores, name=self.chore.name, day=due_day)
+
+        # expect the new date only in the old one
+        self.assertEqual(self.chore.last_done, due_day)
+        self.assertEqual(new_chore.last_done, first_day)
+
     def test_saved_chores_are_loaded_again(self) -> None:
         # load without a file, then save one chore and load it again
         with tempfile.TemporaryDirectory() as folder:

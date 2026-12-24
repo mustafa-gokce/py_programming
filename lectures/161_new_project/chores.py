@@ -29,6 +29,15 @@ class Chore:
         return (today - self.last_done).days >= self.days
 
 
+def mark_done(all_chores: list[Chore], name: str, day: datetime.date) -> None:
+    """
+    Mark each chore with this name as done on a day.
+    """
+    for chore in all_chores:
+        if chore.name == name:
+            chore.last_done = day
+
+
 def load_chores(path: pathlib.Path) -> list[Chore]:
     """
     Load the chores of the file, or an empty list when there is no file yet.
