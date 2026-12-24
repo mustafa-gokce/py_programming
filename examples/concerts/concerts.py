@@ -7,6 +7,8 @@ import dataclasses
 import datetime
 import pathlib
 
+PRICE_LIMIT = 20.0
+
 
 @dataclasses.dataclass
 class Concert:
@@ -74,6 +76,7 @@ def print_concerts(concerts: list[Concert], today: datetime.date) -> None:
 def main() -> None:
     """
     Read the concerts and print them by day, then by price with the highest first.
+    Then print the names of all bands, and of those with a low price.
     """
     concerts = read_concerts(pathlib.Path("concerts.csv"))
 
@@ -89,6 +92,16 @@ def main() -> None:
     by_price = sorted(concerts, key=get_price, reverse=True)
     print("By price, highest first:")
     print_concerts(concerts=by_price, today=today)
+
+    # a loop inside square brackets builds a new list, here with one name for each concert
+    bands = [concert.band for concert in concerts]
+    print("All bands:")
+    print(bands)
+
+    # with if at the end, only the concerts that pass the condition give their name
+    cheap_bands = [concert.band for concert in concerts if concert.price < PRICE_LIMIT]
+    print(f"Bands below {PRICE_LIMIT:.2f}:")
+    print(cheap_bands)
 
 
 if __name__ == "__main__":
