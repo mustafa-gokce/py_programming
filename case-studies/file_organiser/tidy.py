@@ -22,6 +22,11 @@ def create_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="move the files, not only show the plan",
     )
+    parser.add_argument(
+        "--undo",
+        action="store_true",
+        help="move the files in the log back",
+    )
 
     # expose the parser
     return parser
@@ -29,7 +34,7 @@ def create_parser() -> argparse.ArgumentParser:
 
 def main() -> None:
     """
-    Print the plan for a folder, and move nothing without --apply.
+    Print the plan for a folder, and move files only with --apply or --undo.
     """
     parser = create_parser()
     arguments = parser.parse_args()
@@ -40,6 +45,12 @@ def main() -> None:
         # warn the user
         warning_message = f"{folder} is not a folder"
         parser.error(warning_message)
+
+    # undo the moves on request, the log is enough for it
+    log_path = folder / plan.LOG_NAME
+    if arguments.undo:
+        print(f"Files back: {mover.undo(log_path)}")
+        return
 
     # print the plan, relative_to leaves out the folder at the start
     moves = plan.create_plan(folder)
@@ -52,7 +63,7 @@ def main() -> None:
         return
 
     # move the files as planned
-    mover.apply(moves=moves, log_path=folder / plan.LOG_NAME)
+    mover.apply(moves=moves, log_path=log_path)
 
 
 if __name__ == "__main__":
