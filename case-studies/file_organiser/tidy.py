@@ -52,7 +52,7 @@ def main() -> None:
         return
 
     # move the files as planned
-    mover.apply(moves)
+    mover.apply(moves=moves, log_path=folder / plan.LOG_NAME)
 
 
 if __name__ == "__main__":
