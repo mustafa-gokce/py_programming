@@ -23,6 +23,10 @@ def get_page(items: list[str]) -> str:
     <ul>
 {list_rows}
     </ul>
+    <form method="post" action="/add">
+        <input name="item">
+        <button>Add</button>
+    </form>
 </body>
 </html>
 """
