@@ -23,6 +23,12 @@ class TestStore(unittest.TestCase):
         shopping_list.add("Milk")
         self.assertEqual(shopping_list.items, ["Milk"])
 
+    def test_add_keeps_an_item_with_a_space_only_once(self) -> None:
+        shopping_list = store.ShoppingList(self.path)
+        shopping_list.add("Milk")
+        shopping_list.add("Milk ")
+        self.assertEqual(shopping_list.items, ["Milk"])
+
     def test_remove_saves_the_list(self) -> None:
         shopping_list = store.ShoppingList(self.path)
         shopping_list.add("Milk")

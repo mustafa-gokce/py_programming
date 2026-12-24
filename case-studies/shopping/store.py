@@ -24,9 +24,12 @@ class ShoppingList:
         """
         Add an item that is not on the list yet, and save the list.
         """
+        # spaces at the start and the end are not part of the item
+        text = text.strip()
+
         # an empty field adds nothing
         if text and text not in self.items:
-            self.items.append(text.strip())
+            self.items.append(text)
             self.save()
 
     def remove(self, text: str) -> None:
