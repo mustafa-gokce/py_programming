@@ -7,12 +7,19 @@ def get_marks(secret: str, guess: str) -> str:
     """
     Get one mark for each letter of the guess.
     """
-    marks = ""
+    marks = ["."] * len(guess)
+    left: list[str] = []
+
+    # first the right positions, and collect the letters of the word that are left
     for place, letter in enumerate(guess):
         if letter == secret[place]:
-            marks += "+"
-        elif letter in secret:
-            marks += "?"
+            marks[place] = "+"
         else:
-            marks += "."
-    return marks
+            left.append(secret[place])
+
+    # then the other positions: each letter that is left counts once
+    for place, letter in enumerate(guess):
+        if marks[place] != "+" and letter in left:
+            marks[place] = "?"
+            left.remove(letter)
+    return "".join(marks)
