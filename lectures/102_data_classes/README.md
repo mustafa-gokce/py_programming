@@ -6,6 +6,7 @@ Reads the concerts of a CSV file as objects and lists them by day or by price.
 
 ```
 python concerts.py concerts.csv --below 20 --by-price
+python -m unittest
 ```
 
 Without the two options the program shows all concerts by day.
