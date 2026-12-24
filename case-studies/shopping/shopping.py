@@ -45,9 +45,9 @@ class ShoppingHandler(http.server.BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         """
-        Add the item from the form, then send the browser back to the page.
+        Add or remove the item from the form, then send the browser back to the page.
         """
-        if self.path != "/add":
+        if self.path not in ("/add", "/remove"):
             self.send_response(404)
             self.end_headers()
             return
@@ -60,7 +60,10 @@ class ShoppingHandler(http.server.BaseHTTPRequestHandler):
         fields = urllib.parse.parse_qs(form)
         item = fields.get("item", [""])[0]
         shopping_list = store.ShoppingList(LIST_PATH)
-        shopping_list.add(item)
+        if self.path == "/add":
+            shopping_list.add(item)
+        else:
+            shopping_list.remove(item)
 
         # after 303 the browser requests the page with GET, so a reload does not send the form again
         self.send_response(303)
