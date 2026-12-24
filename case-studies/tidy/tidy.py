@@ -11,7 +11,7 @@ import plan
 
 def main() -> None:
     """
-    Print the plan for the folder that the command names, and move nothing without --apply.
+    Print the plan for the folder that the command names, and move files only with --apply or --undo.
     """
     parser = argparse.ArgumentParser(description="Sort the files of a folder by type and month.")
     parser.add_argument("folder", help="the folder to sort")
