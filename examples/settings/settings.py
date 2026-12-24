@@ -10,20 +10,20 @@ SETTINGS_FILE = DATA_FOLDER / "settings.json"
 NOTE_FILE = DATA_FOLDER / "about.txt"
 
 
-def load_settings() -> dict[str, str | int]:
+def load_settings(path: pathlib.Path) -> dict[str, str | int]:
     """
     Get the settings from the file.
     """
-    with open(SETTINGS_FILE, encoding="utf-8") as file:
+    with open(path, encoding="utf-8") as file:
         return json.load(file)
 
 
-def save_settings(values: dict[str, str | int]) -> None:
+def save_settings(path: pathlib.Path, values: dict[str, str | int]) -> None:
     """
     Write the settings into the file, and make its folder when it is missing.
     """
-    DATA_FOLDER.mkdir(exist_ok=True)
-    with open(SETTINGS_FILE, "w", encoding="utf-8") as file:
+    path.parent.mkdir(exist_ok=True)
+    with open(path, "w", encoding="utf-8") as file:
         json.dump(values, file)
 
 
@@ -33,14 +33,14 @@ def main() -> None:
     """
     # in the first run the file is missing
     try:
-        values = load_settings()
+        values = load_settings(SETTINGS_FILE)
     except FileNotFoundError:
         values = {"name": "guest", "colour": "blue", "font_size": 12}
 
     # items gives each key with its value
     for key, value in values.items():
         print(f"{key}: {value}")
-    save_settings(values)
+    save_settings(path=SETTINGS_FILE, values=values)
 
     # a note beside the settings says what the folder is for
     if not NOTE_FILE.exists():
