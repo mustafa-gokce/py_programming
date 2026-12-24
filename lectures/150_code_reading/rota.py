@@ -2,7 +2,7 @@ from argparse import ArgumentParser
 from collections import Counter
 
 NAMES = 'Tom Mia Sam Lea Nia'
-DAYS = ('Sat', 'Sun')
+DAYS = ('Sat', 'Sun', 'Mon')
 
 
 def joined(f):

@@ -6,5 +6,4 @@ solutions/photo_renamer/plan.py P-610,P-611 the exercise uses the module of the 
 lectures/052_test_first/roman.py P-705 each number is the value of the letters beside it
 lectures/061_mutable_defaults/basket.py P-412 a new list in the place of None is the subject of the lecture
 lectures/144_advanced_syntax/imports.py P-301,P-302 the lecture shows the import forms of other programs
-lectures/150_code_reading/rota.py P-103,P-105,P-203,P-301,P-401,P-403,P-406,P-507,P-509,P-602,P-605,P-701 the lecture reads a program in the style of somebody else
-lectures/150_code_reading T-110 the next lecture writes the tests
+lectures/150_code_reading/rota.py P-103,P-105,P-203,P-301,P-401,P-403,P-406,P-507,P-509,P-602,P-605,P-701,T-110 the lecture reads a program in the style of somebody else

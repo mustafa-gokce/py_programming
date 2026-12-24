@@ -33,5 +33,6 @@ class TestRota(unittest.TestCase):
             "week 1",
             "  Sat: Lea cooks, Mia shops",
             "  Sun: Nia cooks, Sam shops",
+            "  Mon: Tom cooks, Lea shops",
         ]
         self.assertEqual(lines, expected_lines)
