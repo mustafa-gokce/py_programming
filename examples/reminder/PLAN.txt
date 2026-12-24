@@ -1,0 +1,24 @@
+REMINDER: PLAN
+
+Users
+- One person with chores that come back, such as cleaning a filter.
+
+Input
+- A new chore: its name and after how many days it is due again.
+- The name of a chore that was done.
+
+Output
+- The names of the chores that are due.
+
+Saved data
+- For each chore: its name, the number of days and the date when it was last done.
+- The file is chores.json.
+
+First part, with tests
+- Is a chore due on a given day? This needs no file and no input.
+
+Not in the first version
+- Removing or changing a chore.
+- A message by itself: you run the program and it answers.
+- A window or a web page.
+- More than one user.
