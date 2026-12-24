@@ -11,7 +11,8 @@ python tidy.py mess
 python -m unittest
 ```
 
-With `--apply` at the end of the second command the program moves the files.
+With `--apply` at the end of the second command the program moves the files,
+and with `--undo` it brings them back.
 
 ## Output
 
