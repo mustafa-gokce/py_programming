@@ -55,7 +55,7 @@ report = write_report(readings=readings,
 
 ## 2. Files
 
-- P-201 **(tool)** Every program has its own folder: `examples/name`, `case-studies/name` or `solutions/name`. The name is short, in lower case, with `_` between words.
+- P-201 **(tool)** Every program has its own folder: `examples/name`, `case-studies/name` or `solutions/name`. The name is short, in lower case, with `_` between words. A project can begin with its `PLAN.txt` alone.
   A program uses no file of another one. Every command is typed in this folder: `python name.py`, `python -m unittest`.
 - P-202 **(tool)** Files have short names in lower case too. No file and no package has the name of a module of Python, such as `random.py`: it would hide the real one.
 - P-203 **(tool)** A file starts with a docstring that says what it is for. A test file needs none.
