@@ -1497,7 +1497,9 @@ def check_projects(root: str, folders: tuple[str, ...]) -> list[Finding]:
             if not re.fullmatch(r"[a-z][a-z0-9_]*", name):
                 findings.append(Finding(path=path, row=0, rule="P-201", message="folder name is not in lower case"))
             modules = list_modules(root=root, project=path)
-            if not modules:
+
+            # a project can begin with its plan, before the first line of code
+            if not modules and not os.path.isfile(os.path.join(base, name, "PLAN.txt")):
                 findings.append(Finding(path=path, row=0, rule="P-201", message="project without a Python file"))
 
             # python -m unittest and import find only what stands in a package
