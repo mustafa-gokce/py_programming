@@ -8,3 +8,4 @@ lectures/061_mutable_defaults/basket.py P-412 a new list in the place of None is
 lectures/144_advanced_syntax/imports.py P-301,P-302 the lecture shows the import forms of other programs
 lectures/150_code_reading/rota.py P-103,P-105,P-203,P-301,P-401,P-403,P-406,P-507,P-509,P-602,P-605,P-701,T-110 the lecture reads a program in the style of somebody else
 lectures/157_try_statement/service.py P-902 the lecture shows how an expected error is ignored with pass
+lectures/158_class_attributes P-810 the attributes are public until the next lecture teaches properties
