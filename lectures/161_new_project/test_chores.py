@@ -3,6 +3,8 @@ Test the chores with one that is due again after 30 days.
 """
 
 import datetime
+import pathlib
+import tempfile
 import unittest
 
 import chores
@@ -32,3 +34,18 @@ class TestChores(unittest.TestCase):
     def test_is_due_stays_true_later(self) -> None:
         late_day = datetime.date(2027, 4, 15)
         self.assertTrue(expr=self.chore.is_due(late_day), msg="the chore is late")
+
+    def test_saved_chores_are_loaded_again(self) -> None:
+        # load without a file, then save one chore and load it again
+        with tempfile.TemporaryDirectory() as folder:
+            path = pathlib.Path(folder) / "chores.json"
+            self.assertEqual(chores.load_chores(path), [])
+            chores.save_chores(path=path, all_chores=[self.chore])
+            all_chores = chores.load_chores(path)
+
+        # expect one chore, its date must be a date again
+        self.assertEqual(len(all_chores), 1)
+        self.assertEqual(all_chores[0].last_done, self.chore.last_done)
+
+        # expect the other values too, equal chores have equal values
+        self.assertEqual(all_chores, [self.chore])
