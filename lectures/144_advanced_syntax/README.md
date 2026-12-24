@@ -1,7 +1,7 @@
 # Advanced syntax
 
 Shows forms of Python that you meet in the code of other people.
-The newest one is `turns.py`, a function with `yield`.
+The newest one is `logged.py`, a function with a decorator.
 
 ## Run
 
@@ -9,21 +9,15 @@ The newest one is `turns.py`, a function with `yield`.
 python imports.py
 python short.py
 python turns.py
+python logged.py
 python -m unittest
 ```
 
 ## Output
 
-`python turns.py` takes one name for each week:
+`python logged.py` prints a line before the call:
 
 ```
-week 1: Ada
-week 2: Ben
-week 3: Cleo
-everybody had a turn
-week 4: Ada
-week 5: Ben
-week 6: Cleo
-everybody had a turn
-week 7: Ada
+calling get_total
+total: 10.0
 ```
