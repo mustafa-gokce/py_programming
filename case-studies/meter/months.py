@@ -19,6 +19,6 @@ def get_months(all_readings: list[readings.Reading]) -> dict[str, int]:
     for reading in all_readings[1:]:
         used = reading.value - previous.value
         month = f"{reading.day:%Y-%m}"
-        totals[month] = used
+        totals[month] = totals.get(month, 0) + used
         previous = reading
     return totals
