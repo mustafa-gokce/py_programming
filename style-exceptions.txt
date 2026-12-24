@@ -2,3 +2,4 @@
 #   path rule reason
 # The path is a file or a folder. The rule is a number of docs/STYLE-PYTHON.md, several rules have a comma between them.
 # A program that is only older than a rule does not stand here, but in the table "When a rule starts" of the style sheet.
+examples/forms/imports.py P-301,P-302 the lecture shows the import forms of other programs
