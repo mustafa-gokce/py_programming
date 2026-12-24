@@ -56,3 +56,37 @@ class TestTour(unittest.TestCase):
 
         # the number of seats must be the old one
         self.assertEqual(self.tour.seats, 2)
+
+    def test_same_title_and_day_are_equal(self) -> None:
+        # the seats must play no part
+        same_tour = tours.Tour(title="Harbour", day="Monday", seats=16)
+        self.assertEqual(self.tour, same_tour)
+
+        # title and day must both be the same
+        later_tour = tours.Tour(title="Harbour", day="Friday", seats=2)
+        other_tour = tours.Tour(title="Old Town", day="Monday", seats=2)
+        self.assertNotEqual(self.tour, later_tour)
+        self.assertNotEqual(self.tour, other_tour)
+
+    def test_equal_tour_is_added_only_once(self) -> None:
+        # add a tour to a plan that has only the tour of setUp
+        planned_tours = [self.tour]
+        new_tour = tours.Tour(title="Old Town", day="Friday", seats=20)
+        added = tours.add_tour(planned_tours=planned_tours, new_tour=new_tour)
+        self.assertTrue(expr=added, msg="the tour is new")
+
+        # add one with the title and the day of the first tour, it must be refused
+        same_tour = tours.Tour(title="Harbour", day="Monday", seats=16)
+        added_again = tours.add_tour(planned_tours=planned_tours, new_tour=same_tour)
+        self.assertFalse(expr=added_again, msg="the tour is planned already")
+        self.assertEqual(planned_tours, [self.tour, new_tour])
+
+    def test_number_is_no_tour(self) -> None:
+        self.assertNotEqual(self.tour, 12)
+
+    def test_length_is_the_number_of_people(self) -> None:
+        self.tour.sign_up("Ada")
+        self.assertEqual(len(self.tour), 1)
+
+    def test_list_shows_the_values(self) -> None:
+        self.assertEqual(str([self.tour]), '[Tour("Harbour", "Monday", 2)]')
