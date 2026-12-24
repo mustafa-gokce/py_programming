@@ -11,6 +11,18 @@ class Battery:
     def __init__(self, percent: int) -> None:
         self.percent = percent
 
+    def use(self, amount: int) -> None:
+        """
+        Take an amount of percent out of the battery.
+        """
+        self.percent -= amount
+
+    def charge(self, amount: int) -> None:
+        """
+        Put an amount of percent into the battery.
+        """
+        self.percent += amount
+
 
 def main() -> None:
     """
