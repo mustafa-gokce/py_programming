@@ -19,10 +19,12 @@ small: 70 %
 large: 40 %
 ```
 
-`python robots.py` shows two robots, only the second one has a dust box:
+`python robots.py` lets two robots work and shows what is left in their batteries:
 
 ```
-R1: battery 100 %
-C1: battery 100 %
+R1 carries a box
+C1 cleans the kitchen
+R1: battery 90 %
+C1: battery 80 %
 C1 empties its dust box
 ```
