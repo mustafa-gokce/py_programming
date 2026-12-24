@@ -6,6 +6,7 @@ import json
 import pathlib
 
 RESULTS_FILE = pathlib.Path("results.json")
+MAXIMUM_GUESSES = 6
 
 
 def load_results(path: pathlib.Path) -> list[int]:
@@ -25,3 +26,14 @@ def save_results(path: pathlib.Path, all_results: list[int]) -> None:
     """
     with open(path, "w", encoding="utf-8") as file:
         json.dump(all_results, file)
+
+
+def get_summary(all_results: list[int]) -> str:
+    """
+    Get the number of games, and a bar with one # for each game that was won with that number of guesses.
+    """
+    lines = [f"Games: {len(all_results)}, lost: {all_results.count(0)}"]
+    for number in range(1, MAXIMUM_GUESSES + 1):
+        bar = "#" * all_results.count(number)
+        lines.append(f"{number} |{bar}")
+    return "\n".join(lines)
