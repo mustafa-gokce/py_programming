@@ -5,7 +5,6 @@ Word game: guess the hidden word.
 import marks
 import wordlist
 
-SECRET = "lemon"
 MAXIMUM_GUESSES = 6
 
 
@@ -37,9 +36,9 @@ def play(secret: str) -> int:
 
 def main() -> None:
     """
-    Play one game with a fixed hidden word.
+    Play one game with a random hidden word.
     """
-    play(SECRET)
+    play(wordlist.choose_word())
 
 
 if __name__ == "__main__":
