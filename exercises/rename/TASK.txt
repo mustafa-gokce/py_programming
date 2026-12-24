@@ -1,0 +1,43 @@
+TASK: RENAME PHOTOS
+
+The photos
+- A camera names its files IMG_2031.jpg, IMG_2032.jpg and so on. Some end in .JPG.
+- Each photo gets a new name: the month of its last change, a label and a number.
+  IMG_2031.jpg becomes "2027-05 lake 001.jpg". The new name ends in .jpg.
+- The photos are numbered 001, 002, 003 in the order of their old names: {number:03}.
+- A number is left out when a file has that name already. No file is ever written over.
+- Other files stay as they are.
+
+The finished program, from the command: python rename.py mess lake
+
+IMG_2031.jpg -> 2027-05 lake 001.jpg
+IMG_2032.jpg -> 2027-05 lake 002.jpg
+IMG_2033.JPG -> 2027-05 lake 003.jpg
+IMG_2040.jpg -> 2027-06 lake 004.jpg
+Nothing was renamed. Add --apply to rename the photos.
+
+With --apply at the end it prints the same list and renames the photos, without the last line.
+For a folder that does not exist it stops with parser.error.
+
+The test folder
+- python mess.py makes the folder mess with four photos and a text file. Try your program only there.
+
+Before you write code
+- Read this task and test_rename.py. Open the file organiser beside it.
+- Which functions and classes of the organiser can you use as they are?
+- Copy the file plan.py of the organiser into this folder. Python looks for a module beside the program.
+
+The module rename.py, checked by the tests
+    make_plan(folder, label)   returns a list of plan.Move, one for each photo, and renames nothing
+                               folder is a pathlib.Path, label is a string
+    apply(moves)               renames each file of the list
+
+The main function of rename.py, which you check yourself
+- It takes the folder, the label and --apply from the command and prints the list shown above.
+
+How to work
+1. Run the tests: python -m unittest
+   They fail, because rename.py is missing. Make it in this folder, first as an empty file.
+2. Make one test pass after the other: the new name, the order, the other files, then the taken number.
+3. Write apply, then main, and run: python mess.py and python rename.py mess lake
+4. Compare with our solution in solutions/rename only after your own version runs.
