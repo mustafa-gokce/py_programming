@@ -1,0 +1,24 @@
+SHOPPING LIST: PLAN
+
+Page, at http://127.0.0.1:8000/
+- A heading and the items, one in each line.
+- Beside each item a button that removes it.
+- A field and a button that add an item.
+
+Rules
+- For one person, on this computer, not for production.
+- Each item is on the list once.
+- An empty field adds nothing.
+- The list is saved in shopping.json after each change.
+
+Modules
+    store.py      the list and its file
+    page.py       the HTML of the page
+    shopping.py   the server, uses store.py and page.py
+
+Steps, the program runs after each one
+1. The browser shows a page with a heading.
+2. Store the list in a file, with tests.
+3. Show the list on the page.
+4. Add an item with the field.
+5. Remove an item with its button.
