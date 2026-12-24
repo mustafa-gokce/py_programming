@@ -7,6 +7,7 @@ A note beside them says what the folder is for.
 
 ```
 python settings.py
+python -m unittest
 ```
 
 ## Output
