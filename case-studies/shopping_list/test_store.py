@@ -51,3 +51,8 @@ class TestStore(unittest.TestCase):
         saved_list = store.ShoppingList(self.path)
         saved_list.load()
         self.assertEqual(saved_list.items, ["Milk"])
+
+    def test_remove_ignores_an_item_that_is_gone(self) -> None:
+        self.shopping_list.add("Eggs")
+        self.shopping_list.remove("Bread")
+        self.assertEqual(self.shopping_list.items, ["Eggs"])
