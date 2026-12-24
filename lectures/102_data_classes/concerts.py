@@ -1,5 +1,5 @@
 """
-Read concerts from a CSV file and count the days until each one.
+Read concerts from a CSV file and list them by day and by price.
 """
 
 import csv
@@ -32,6 +32,20 @@ def get_days_left(concert: Concert, today: datetime.date) -> int:
     return difference.days
 
 
+def get_price(concert: Concert) -> float:
+    """
+    Get the price of a ticket for a concert.
+    """
+    return concert.price
+
+
+def get_day(concert: Concert) -> datetime.date:
+    """
+    Get the day of a concert.
+    """
+    return concert.day
+
+
 def read_concerts(path: pathlib.Path) -> list[Concert]:
     """
     Read the concerts of a CSV file, one from each row below the header.
@@ -55,19 +69,31 @@ def read_concerts(path: pathlib.Path) -> list[Concert]:
     return concerts
 
 
+def print_concerts(concerts: list[Concert], today: datetime.date) -> None:
+    """
+    Print one line for each concert, in the order of the list.
+    """
+    for concert in concerts:
+        days_left = get_days_left(concert=concert, today=today)
+        price_as_text = f"{concert.price:.2f}"
+        print(f"{concert.day}  {price_as_text}  in {days_left:>3} days  {concert.band}")
+
+
 def main() -> None:
     """
-    Read the concerts and print how many days are left until each one.
+    Read the concerts and print them by day, then by price with the highest first.
     """
     concerts = read_concerts(CONCERTS_FILE)
 
-    # iterate over the concerts, %Y-%m gives year and month
-    for concert in concerts:
-        days_left = get_days_left(concert=concert, today=TODAY)
-        print(f"{concert.band}: {days_left} days left, month {concert.day:%Y-%m}")
+    # sort by day, sorted calls get_day for each concert
+    concerts_by_day = sorted(concerts, key=get_day)
+    print("By day:")
+    print_concerts(concerts=concerts_by_day, today=TODAY)
 
-    # show the whole fourth concert, its name has a comma
-    print(concerts[3])
+    # sort by price, reverse=True puts the highest one first
+    concerts_by_price = sorted(concerts, key=get_price, reverse=True)
+    print("By price, highest first:")
+    print_concerts(concerts=concerts_by_price, today=TODAY)
 
 
 if __name__ == "__main__":
