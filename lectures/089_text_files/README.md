@@ -1,6 +1,6 @@
 # Text files
 
-Reads the packing list of a journey from `packing.txt` and shows it.
+Reads the packing list of a journey from `packing.txt` and names a line that is wrong.
 
 ## Run
 
@@ -11,7 +11,8 @@ python packing.py
 ## Output
 
 ```
-1 passport
-3 warm socks
-1 rain jacket
+1 x passport
+line 2: "three socks": the count must be a number
+3 x warm socks
+1 x rain jacket
 ```
