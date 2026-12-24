@@ -5,12 +5,28 @@ Build the HTML page of the shopping list.
 import html
 
 
+def get_row(item: str) -> str:
+    """
+    Get one line of the list: the item and the button that removes it.
+    """
+    # escape turns < into &lt; and " into &quot;, so an item such as <b> stays text
+    name = html.escape(item)
+
+    # the browser does not show the hidden field, but sends it when the button is clicked
+    return f"""        <li>
+            <form method="post" action="/remove">
+                {name}
+                <input type="hidden" name="item" value="{name}">
+                <button>Remove</button>
+            </form>
+        </li>"""
+
+
 def get_page(items: list[str]) -> str:
     """
     Get the page with a heading and one line for each item.
     """
-    # escape turns < into &lt;, so the browser shows an item such as <b> as text
-    rows = [f"        <li>{html.escape(item)}</li>" for item in items]
+    rows = [get_row(item) for item in items]
     list_rows = "\n".join(rows)
     return f"""<!DOCTYPE html>
 <html>
