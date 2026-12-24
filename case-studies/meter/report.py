@@ -17,6 +17,7 @@ def main() -> None:
     """
     parser = argparse.ArgumentParser(description="Report the electricity used in each month.")
     parser.add_argument("file", help="CSV file with the columns day and kwh")
+    parser.add_argument("--html", metavar="FILE", help="also write the report as an HTML page to FILE")
     arguments = parser.parse_args()
 
     # the name of the file comes from the command, not from the program
@@ -30,6 +31,13 @@ def main() -> None:
     # each message names the line of a bad row
     for problem in problems:
         print(problem)
+
+    # without --html the value is None and no file is written
+    if arguments.html is not None:
+        page = pages.get_html(title="Meter report", totals=totals)
+        with open(arguments.html, "w", encoding="utf-8") as file:
+            file.write(page)
+        print(f"page written to {arguments.html}")
 
 
 if __name__ == "__main__":
