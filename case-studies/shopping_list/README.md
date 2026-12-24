@@ -7,6 +7,7 @@ Start `shopping.py` and open http://127.0.0.1:8000/ in the browser. Ctrl+C stops
 
 ```
 python shopping.py
+python -m unittest
 ```
 
 ## Output
