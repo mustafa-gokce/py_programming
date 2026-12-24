@@ -13,3 +13,7 @@ class TestWordlist(unittest.TestCase):
 
     def test_not_letters(self) -> None:
         self.assertEqual(wordlist.get_problem(guess="mel0n", length=5), "Please use letters only.")
+
+    def test_chosen_word(self) -> None:
+        word = wordlist.choose_word()
+        self.assertIn(word, wordlist.WORDS)
