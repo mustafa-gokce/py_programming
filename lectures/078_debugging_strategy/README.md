@@ -1,19 +1,23 @@
 # Debugging
 
 Divides an amount of cents into coins.
-It has a bug on purpose, so that you can practise how to find it.
+The bug is repaired, and a test keeps it away.
 
 ## Run
 
 ```
 python change.py
+python -m pdb change.py
+python -m unittest
 ```
+
+The second command starts the debugger, `q` leaves it.
 
 ## Output
 
-For 70 cents two coins are enough, 50 and 20. The bug gives more:
+With 70 cents:
 
 ```
 Amount in cents: 70
-50 10 5 2 2
+50 20
 ```
