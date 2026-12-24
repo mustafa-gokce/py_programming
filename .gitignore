@@ -12,6 +12,7 @@ shopping.json
 votes.json
 chores.json
 levels.json
+service.lock
 
 # Virtual environments
 .venv/
