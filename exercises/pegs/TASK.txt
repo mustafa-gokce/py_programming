@@ -1,0 +1,38 @@
+TASK: COLOUR CODE GAME
+
+The game
+- The program hides a code of four colours. A colour can come more than once.
+- The colours are red, green, blue, yellow, white and black.
+- You have ten guesses. A guess is four colours with spaces between them: red green blue red
+- After a guess, the program shows two numbers:
+    right position: colours that are right and in the right position
+    other position: colours of the code that are in another position
+- One colour in the code counts at most once.
+
+Example, the code is red green blue yellow
+    guess green red blue white
+    Right position: 1, other position: 2
+
+Before you write code
+- Read this task and test_pegs.py. Which parts do you know from the word game?
+- Write your own plan with examples: the rules, and steps after which the program runs.
+
+The module pegs.py, checked by the tests
+    COLOURS                      the list of the six colour names
+    choose_code()                returns a list of four random colours
+    get_problem(guess)           returns "" for a valid guess, else one of these messages:
+                                 Please type 4 colours.
+                                 Unknown colour: pink
+    get_score(secret, guess)     returns a tuple: (right position, other position)
+    secret and guess are lists of colour names.
+
+The program game.py, which you check yourself
+- It shows the colours, asks until a guess is valid, and accepts capital letters.
+- After each guess it shows the two numbers.
+- It ends when the code is found, or after ten guesses; then it shows the code.
+
+How to work
+1. Make an empty file pegs.py in this folder and run: python -m unittest
+2. Make one test pass after the other: chosen code, valid and bad guesses, then the score.
+3. Write game.py and run: python game.py
+4. Compare with our solution in solutions/pegs only after your own version runs.
