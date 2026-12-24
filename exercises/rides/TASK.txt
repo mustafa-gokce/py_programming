@@ -1,0 +1,44 @@
+TASK: BIKE RIDE REPORT
+
+The file rides.csv
+- The first row holds the names of the columns: date,km,minutes
+- Every other row is one ride: 2027-01-09,12.5,40
+- Some rows are wrong. The program lists them and goes on. The data are invented.
+
+The finished report, from the command: python report.py rides.csv
+
+valid rides: 6
+month        km   km/h
+2027-01    30.0   20.0
+2027-02    22.0   17.6
+2027-03    69.5   19.4
+total     121.5
+line 4: a row needs a date, kilometres and minutes
+line 6: invalid literal for int() with base 10: '1h05'
+line 9: the minutes must be more than zero
+
+The speed of a month is all its kilometres divided by all its hours.
+
+Before you write code
+- Read this task and test_rides.py. Open the meter report beside it.
+- Which parts of the meter report can stay as they are, and which have to change?
+
+The module rides.py, checked by the tests
+    Ride                         a data class with day (a date), km (float) and minutes (int)
+    parse_row(row)               returns the Ride of a row, or raises a ValueError: a row needs three values,
+                                 and the minutes are more than zero
+    read_rides(path)             returns a tuple: (list of rides, list of messages for the wrong rows)
+                                 A message starts with the line number: "line 4: "
+    get_months(all_rides)        returns a dictionary: "2027-01" gives the tuple (km, minutes) of that month
+    get_speed(km, minutes)       returns the kilometres per hour
+
+The program report.py, which you check yourself
+- It takes the name of the file from the command and prints the report shown above.
+
+How to work
+1. Run the tests: python -m unittest
+   They fail, because rides.py is missing. Make it in this folder, first as an empty file.
+2. Start with one row: make Ride and parse_row, until the tests of a row pass.
+3. Make one test pass after the other: the file, the months, the speed.
+4. Write report.py and run: python report.py rides.csv
+5. Compare with our solution in solutions/rides only after your own version runs.
