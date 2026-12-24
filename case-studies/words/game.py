@@ -3,6 +3,7 @@ Word game: guess the hidden word.
 """
 
 import marks
+import results
 import wordlist
 
 MAXIMUM_GUESSES = 6
@@ -36,9 +37,11 @@ def play(secret: str) -> int:
 
 def main() -> None:
     """
-    Play one game with a random hidden word.
+    Play one game with a random hidden word, and save its result.
     """
-    play(wordlist.choose_word())
+    all_results = results.load_results(results.RESULTS_FILE)
+    all_results.append(play(wordlist.choose_word()))
+    results.save_results(path=results.RESULTS_FILE, all_results=all_results)
 
 
 if __name__ == "__main__":
