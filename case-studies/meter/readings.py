@@ -1,9 +1,11 @@
 """
-Turn one row of the meter file into a reading with a day and a value.
+Read the meter file: a valid row becomes a reading, a bad row a message with its line number.
 """
 
+import csv
 import dataclasses
 import datetime
+import pathlib
 
 
 @dataclasses.dataclass
@@ -27,3 +29,26 @@ def parse_row(row: list[str]) -> Reading:
     # both conversions raise a ValueError for a text they cannot read
     day = datetime.date.fromisoformat(row[0])
     return Reading(day=day, value=int(row[1]))
+
+
+def read_readings(path: pathlib.Path) -> tuple[list[Reading], list[str]]:
+    """
+    Get the readings of the file, and a message for each row that is wrong.
+    """
+    all_readings: list[Reading] = []
+    problems: list[str] = []
+
+    # csv asks for newline=""
+    with open(path, encoding="utf-8", newline="") as file:
+        reader = csv.reader(file)
+
+        # the first row holds the names of the columns
+        next(reader)
+
+        # the data starts at line 2, so the count starts there too
+        for number, row in enumerate(reader, start=2):
+            try:
+                all_readings.append(parse_row(row))
+            except ValueError as error:
+                problems.append(f"line {number}: {error}")
+    return all_readings, problems
