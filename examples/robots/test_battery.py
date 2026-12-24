@@ -19,3 +19,23 @@ class TestBattery(unittest.TestCase):
         large = battery.Battery(40)
         small.use(20)
         self.assertEqual(large.percent, 40)
+
+    def test_new_refused(self) -> None:
+        with self.assertRaises(ValueError):
+            battery.Battery(120)
+        with self.assertRaises(ValueError):
+            battery.Battery(-5)
+
+    def test_use_refused(self) -> None:
+        small = battery.Battery(70)
+        with self.assertRaises(ValueError):
+            small.use(80)
+        with self.assertRaises(ValueError):
+            small.use(-50)
+
+    def test_charge_limits(self) -> None:
+        small = battery.Battery(70)
+        small.charge(50)
+        self.assertEqual(small.percent, 100)
+        with self.assertRaises(ValueError):
+            small.charge(-200)
