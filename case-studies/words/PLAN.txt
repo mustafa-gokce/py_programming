@@ -1,0 +1,23 @@
+WORD GAME: PLAN
+
+Rules
+- The program hides a word of five letters.
+- You have six guesses.
+- A guess is a word of five letters.
+- After a guess, each letter gets a mark:
+    +  right letter in the right position
+    ?  letter of the word in another position
+    .  letter not in the word
+- One letter in the word gives at most one + or ?.
+
+Examples, the hidden word is lemon
+    lemon  +++++  right
+    melon  ?+?++  m and l changed places
+    chair  .....  no letter of lemon
+
+Steps, the program runs after each one
+1. A fixed word, one guess: right or not.
+2. Show the marks of the guess.
+3. Check that a guess is five letters.
+4. Six guesses, ask again after a bad one.
+5. Choose the hidden word from a list.
