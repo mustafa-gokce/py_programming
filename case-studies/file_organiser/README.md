@@ -11,6 +11,8 @@ python tidy.py mess
 python -m unittest
 ```
 
+With `--apply` at the end of the second command the program moves the files.
+
 ## Output
 
 ```
