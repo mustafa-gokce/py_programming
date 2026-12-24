@@ -6,6 +6,7 @@ Reads the packing list of a journey from `packing.txt` and names a line that is 
 
 ```
 python packing.py
+python -m unittest
 ```
 
 ## Output
