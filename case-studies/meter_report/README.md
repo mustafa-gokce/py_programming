@@ -7,11 +7,12 @@ Two rows of the file are wrong.
 
 ```
 python report.py
+python -m unittest
 ```
 
 ## Output
 
-The rows as they stand in the file:
+The rows as they stand in the file, only the tests use `readings.py`:
 
 ```
 ['day', 'kwh']
