@@ -12,12 +12,16 @@ MAXIMUM_GUESSES = 6
 def load_results(path: pathlib.Path) -> list[int]:
     """
     Get the results of the earlier games, or an empty list when there is no file yet.
+    A damaged file raises a ValueError.
     """
     try:
         with open(path, encoding="utf-8") as file:
             return json.load(file)
     except FileNotFoundError:
         return []
+    except ValueError:
+        # the message of json does not name the file, so we raise our own
+        raise ValueError(f"the file {path} is damaged, repair or rename it")
 
 
 def save_results(path: pathlib.Path, all_results: list[int]) -> None:

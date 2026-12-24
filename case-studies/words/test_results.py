@@ -11,6 +11,14 @@ class TestResults(unittest.TestCase):
             path = pathlib.Path(folder) / "results.json"
             self.assertEqual(results.load_results(path), [])
 
+    def test_damaged_file(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            path = pathlib.Path(folder) / "results.json"
+            path.write_text("[4, 0", encoding="utf-8")
+            with self.assertRaises(ValueError) as caught:
+                results.load_results(path)
+            self.assertIn("results.json", str(caught.exception))
+
     def test_save_and_load(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             path = pathlib.Path(folder) / "results.json"
