@@ -1,10 +1,11 @@
 """
-Show a plan that sorts the files of a folder into folders by type and month.
+Sort the files of a folder into folders by type and month.
 """
 
 import argparse
 import pathlib
 
+import mover
 import plan
 
 
@@ -48,6 +49,10 @@ def main() -> None:
     # moving must be asked for, it changes files
     if not arguments.apply:
         print("Nothing was moved. Add --apply to move the files.")
+        return
+
+    # move the files as planned
+    mover.apply(moves)
 
 
 if __name__ == "__main__":
