@@ -11,12 +11,17 @@ import settings
 def load_results(path: pathlib.Path) -> list[int]:
     """
     Load the results of the earlier games, or an empty list when there is no file yet.
+    A damaged file raises a ValueError.
     """
     try:
         with open(path, encoding="utf-8") as file:
             return json.load(file)
     except FileNotFoundError:
         return []
+    except ValueError:
+        # the message must name the file, the one of json does not
+        warning_message = f"the file {path} is damaged, repair or rename it"
+        raise ValueError(warning_message)
 
 
 def save_results(path: pathlib.Path, all_results: list[int]) -> None:
