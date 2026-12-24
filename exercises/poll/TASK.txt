@@ -1,0 +1,38 @@
+TASK: POLL IN THE BROWSER
+
+The poll
+- One question: Which day suits you for the meeting?
+- Three buttons: Monday, Wednesday, Friday.
+- After each button stand a bar and the number of votes of that day. The bar has one # for each vote: ### 3
+- A click on a button adds one vote.
+- The votes are saved in votes.json after each click.
+- For one person, on this computer, not for production.
+
+Before you write code
+- Read this task, test_store.py and test_page.py. Open the shopping list beside them.
+- Which of its three modules changes the most?
+
+The module store.py, checked by the tests
+    Poll(path)                   a class; path is a pathlib.Path, the file of the votes
+    votes                        a dictionary: each of the three days with its number of votes
+    add_vote(day)                adds one vote and saves the file, a day that is not in the poll changes nothing
+
+The module page.py, checked by the tests
+    get_page(votes)              returns the HTML page as a string, votes is a dictionary as above
+    For each day the page holds a form like this one, and after its button the bar and the number:
+        <form method="post" action="/vote">
+            <input type="hidden" name="day" value="Monday">
+            <button>Monday</button> ### 3
+        </form>
+
+The program poll.py, which you check yourself
+- It serves the page at http://127.0.0.1:8000/ until Ctrl+C.
+- A button sends its day to the path /vote. Then the browser is sent back to the page.
+
+How to work
+1. Run the tests: python -m unittest
+   They fail, because store.py and page.py are missing. Make them in this folder, first as empty files.
+2. Start with the store: make one test of test_store.py pass after the other.
+3. Write page.py, until the tests of the page pass.
+4. Write poll.py last, run it with python poll.py, and vote in the browser.
+5. Compare with our solution in solutions/poll only after your own version runs.
