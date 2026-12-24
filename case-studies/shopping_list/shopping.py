@@ -44,9 +44,9 @@ class ShoppingHandler(http.server.BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         """
-        Add the item from the form, then send the browser back to the page.
+        Add or remove the item from the form, then send the browser back to the page.
         """
-        if self.path != page.ADD_ROUTE:
+        if self.path not in (page.ADD_ROUTE, page.REMOVE_ROUTE):
             self.send_response(http.HTTPStatus.NOT_FOUND)
             self.end_headers()
             return
@@ -59,10 +59,15 @@ class ShoppingHandler(http.server.BaseHTTPRequestHandler):
         fields = urllib.parse.parse_qs(form)
         item = fields.get(page.ITEM_KEY, [""])[0]
 
-        # add the item to the saved list
+        # load the list for each request, so no saved item is lost
         shopping_list = store.ShoppingList(settings.LIST_PATH)
         shopping_list.load()
-        shopping_list.add(item)
+
+        # add or remove the item, the path says which
+        if self.path == page.ADD_ROUTE:
+            shopping_list.add(item)
+        else:
+            shopping_list.remove(item)
 
         # send the browser back with GET, so a reload does not repeat the form
         self.send_response(http.HTTPStatus.SEE_OTHER)
