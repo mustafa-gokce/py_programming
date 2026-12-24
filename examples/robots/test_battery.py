@@ -39,3 +39,7 @@ class TestBattery(unittest.TestCase):
         self.assertEqual(small.percent, 100)
         with self.assertRaises(ValueError):
             small.charge(-200)
+
+    def test_text(self) -> None:
+        small = battery.Battery(70)
+        self.assertEqual(str(small), "70 %")

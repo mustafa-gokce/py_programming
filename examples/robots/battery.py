@@ -13,6 +13,9 @@ class Battery:
             raise ValueError(f"{percent} is not between 0 and 100")
         self.percent = percent
 
+    def __str__(self) -> str:
+        return f"{self.percent} %"
+
     def use(self, amount: int) -> None:
         """
         Take an amount of percent out of the battery.
@@ -36,8 +39,8 @@ def main() -> None:
     """
     small = Battery(70)
     large = Battery(40)
-    print(f"small: {small.percent} %")
-    print(f"large: {large.percent} %")
+    print(f"small: {small}")
+    print(f"large: {large}")
 
 
 if __name__ == "__main__":
