@@ -1,0 +1,44 @@
+TASK: RENAME PHOTOS
+
+The photos
+- A camera names its files IMG_2031.jpg, IMG_2032.jpg and so on. Some end in .JPG.
+- Each photo gets a new name: the month of its last change, a label and a number.
+  IMG_2031.jpg becomes "2027-05 lake 001.jpg". The new name ends in .jpg.
+- The photos are numbered 001, 002, 003 in the order of their old names: {number:03}.
+- A number is left out when a file has that name already. No file is ever written over.
+- Other files stay as they are.
+
+The finished program, from the command: python rename.py mess lake
+
+IMG_2031.jpg -> 2027-05 lake 001.jpg
+IMG_2032.jpg -> 2027-05 lake 002.jpg
+IMG_2033.JPG -> 2027-05 lake 003.jpg
+IMG_2040.jpg -> 2027-06 lake 004.jpg
+Nothing was renamed. Add --apply to rename the photos.
+
+With --apply it prints the same list without the last line, and renames the photos.
+For a folder that does not exist it stops with parser.error.
+
+The test folder
+- python mess.py creates the folder mess with five files. Try your program only there.
+
+Before you write code
+- Read this task and test_rename.py. Open the file organiser beside it.
+- Which functions and classes of the organiser can you use as they are?
+- Copy plan.py of the organiser into this folder. Python looks for it beside the program.
+
+The module rename.py, checked by the tests
+    create_plan(folder, label) returns a list with one plan.Move for each photo,
+                               and renames nothing
+                               folder is a pathlib.Path, label is a string
+    apply(moves)               renames each file of the list
+
+The main function of rename.py, which you check yourself
+- It takes the folder, the label and --apply from the command and prints the list above.
+
+How to work
+1. Run the tests: python -m unittest
+   They fail, because rename.py is missing. Create it here, first as an empty file.
+2. Make one test pass after the other: new name, order, other files, taken number.
+3. Write apply, then main, and run: python mess.py and python rename.py mess lake
+4. Compare with our solution in solutions/photo_renamer only after your own version runs.
