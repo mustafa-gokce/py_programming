@@ -58,3 +58,7 @@ class TestBattery(unittest.TestCase):
         # a negative amount must be refused
         with self.assertRaises(ValueError):
             small_battery.charge(-200)
+
+    def test_text_shows_the_charge(self) -> None:
+        small_battery = battery.Battery(70)
+        self.assertEqual(str(small_battery), "70 %")

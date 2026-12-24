@@ -21,6 +21,12 @@ class Battery:
         # keep the charge
         self.percent = percent  # charge from 0 to 100
 
+    def __str__(self) -> str:
+        """
+        Get the charge as a text, such as 70 %.
+        """
+        return f"{self.percent} %"
+
     def use(self, amount: int) -> None:
         """
         Take an amount of percent out of the battery.
@@ -52,8 +58,8 @@ def main() -> None:
     large_battery = Battery(40)
 
     # notify the user, each battery has its own charge
-    print(f"small: {small_battery.percent} %")
-    print(f"large: {large_battery.percent} %")
+    print(f"small: {small_battery}")
+    print(f"large: {large_battery}")
 
 
 if __name__ == "__main__":
