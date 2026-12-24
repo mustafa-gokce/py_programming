@@ -47,12 +47,16 @@ def play(secret: str) -> int:
 def main() -> None:
     """
     Play one game with a random hidden word, and save its result.
+    Show the statistics of all games at the end.
     """
     all_results = results.load_results(settings.RESULTS_FILE)
 
     # play one game and save its result
     all_results.append(play(wordlist.choose_word()))
     results.save_results(path=settings.RESULTS_FILE, all_results=all_results)
+
+    # show the statistics of all games
+    print(results.get_summary(all_results))
 
 
 if __name__ == "__main__":
