@@ -6,6 +6,10 @@ import html
 
 import settings
 
+PAGE_ROUTE = "/"  # request for the page
+ADD_ROUTE = "/add"  # request that adds an item
+ITEM_KEY = "item"  # field of a form that holds the item
+
 
 def get_page(items: list[str]) -> str:
     """
@@ -27,6 +31,10 @@ def get_page(items: list[str]) -> str:
     <ul>
 {list_rows}
     </ul>
+    <form method="post" action="{ADD_ROUTE}">
+        <input name="{ITEM_KEY}">
+        <button>Add</button>
+    </form>
 </body>
 </html>
 """
