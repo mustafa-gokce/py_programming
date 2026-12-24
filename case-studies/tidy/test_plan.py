@@ -41,3 +41,8 @@ class TestPlan(unittest.TestCase):
             path.write_text("recording of a song\n", encoding="utf-8")
             plan.make_plan(pathlib.Path(folder))
             self.assertEqual(list(pathlib.Path(folder).iterdir()), [path])
+
+    def test_make_plan_leaves_out_the_log(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            (pathlib.Path(folder) / plan.LOG_NAME).write_text("[]", encoding="utf-8")
+            self.assertEqual(plan.make_plan(pathlib.Path(folder)), [])
