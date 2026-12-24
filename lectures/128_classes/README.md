@@ -1,11 +1,12 @@
 # Classes
 
-Shows a first class in `battery.py`: two objects, each with a charge of its own.
+Shows a class with methods in `battery.py`: two batteries that are used and charged.
 
 ## Run
 
 ```
 python battery.py
+python -m unittest
 ```
 
 ## Output
