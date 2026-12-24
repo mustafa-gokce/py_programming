@@ -6,3 +6,5 @@ solutions/photo_renamer/plan.py P-610,P-611 the exercise uses the module of the 
 lectures/102_data_classes T-110 the tests come with the folder tests, the subject of a later lecture
 lectures/052_test_first/roman.py P-705 each number is the value of the letters beside it
 lectures/061_mutable_defaults/basket.py P-412 a new list in the place of None is the subject of the lecture
+lectures/144_advanced_syntax/imports.py P-301,P-302 the lecture shows the import forms of other programs
+lectures/144_advanced_syntax T-110 the first program shows only import lines, tests come with the first function

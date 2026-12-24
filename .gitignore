@@ -11,6 +11,7 @@ mess/
 shopping.json
 votes.json
 chores.json
+levels.json
 
 # Virtual environments
 .venv/
