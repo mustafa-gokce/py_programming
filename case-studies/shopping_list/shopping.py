@@ -1,12 +1,12 @@
 """
-Serve the first page of the shopping list, for one person on this computer.
+Serve the shopping list as a web page, for one person on this computer.
 """
 
 import http.server
 
-HOST = "127.0.0.1"  # only programs on this computer can reach this address
-PORT = 8000  # stands behind the host in the address
-PAGE = "<h1>Shopping list</h1>"  # page with one heading
+import page
+import settings
+import store
 
 
 class ShoppingHandler(http.server.BaseHTTPRequestHandler):
@@ -25,8 +25,12 @@ class ShoppingHandler(http.server.BaseHTTPRequestHandler):
             self.end_headers()
             return
 
+        # load the list for each request, so the page shows what is saved
+        shopping_list = store.ShoppingList(settings.LIST_PATH)
+        shopping_list.load()
+
         # create the body, its length is counted in bytes and not in characters
-        body = PAGE.encode("utf-8")
+        body = page.get_page(shopping_list.items).encode("utf-8")
 
         # send the status, the headers and the page
         self.send_response(http.HTTPStatus.OK)
@@ -47,8 +51,9 @@ def main() -> None:
     Serve the page until Ctrl+C is pressed.
     """
     # open the server, with gives its port back at the end, also after an error
-    with http.server.HTTPServer((HOST, PORT), ShoppingHandler) as server:
-        print(f"Open http://{HOST}:{PORT}/")
+    address = (settings.HOST, settings.PORT)
+    with http.server.HTTPServer(address, ShoppingHandler) as server:
+        print(f"Open http://{settings.HOST}:{settings.PORT}/")
 
         # serve until Ctrl+C, it is the usual end and no error
         try:
