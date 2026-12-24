@@ -20,4 +20,4 @@ Steps, the program runs after each one
 2. Show the marks of the guess.
 3. Check that a guess is five letters.
 4. Six guesses, ask again after a bad one.
-5. Choose the hidden word from a list in settings.py.
+5. Choose the hidden word from the list in words.txt.
