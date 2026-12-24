@@ -1,6 +1,5 @@
 """
 Divide an amount of cents into as few coins as possible.
-This version has a bug on purpose.
 """
 
 COINS = (50, 20, 10, 5, 2, 1)  # cents, the largest coin first
@@ -13,7 +12,7 @@ def get_coins(cents: int) -> list[int]:
     coins: list[int] = []
     rest = cents
     for coin in COINS:
-        while rest > coin:
+        while rest >= coin:
             coins.append(coin)
             rest -= coin
 
