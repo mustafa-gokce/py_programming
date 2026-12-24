@@ -9,6 +9,7 @@ import pathlib
 
 CONCERTS_FILE = pathlib.Path("concerts.csv")  # in the folder of the program
 TODAY = datetime.date(2027, 5, 1)  # fixed, so that every run prints the same
+PRICE_LIMIT = 20.0  # euros, only cheaper concerts are listed
 
 
 @dataclasses.dataclass(frozen=True)
@@ -82,6 +83,7 @@ def print_concerts(concerts: list[Concert], today: datetime.date) -> None:
 def main() -> None:
     """
     Read the concerts and print them by day, then by price with the highest first.
+    Then print the names of all bands, and of those with a low price.
     """
     concerts = read_concerts(CONCERTS_FILE)
 
@@ -94,6 +96,16 @@ def main() -> None:
     concerts_by_price = sorted(concerts, key=get_price, reverse=True)
     print("By price, highest first:")
     print_concerts(concerts=concerts_by_price, today=TODAY)
+
+    # collect all bands, the brackets build a new list
+    bands = [concert.band for concert in concerts]
+    print("All bands:")
+    print(bands)
+
+    # collect the cheap bands, if leaves out the other concerts
+    cheap_bands = [concert.band for concert in concerts if concert.price < PRICE_LIMIT]
+    print(f"Bands below {PRICE_LIMIT:.2f}:")
+    print(cheap_bands)
 
 
 if __name__ == "__main__":
