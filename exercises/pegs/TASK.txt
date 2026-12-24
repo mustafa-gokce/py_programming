@@ -32,7 +32,8 @@ The program game.py, which you check yourself
 - It ends when the code is found, or after ten guesses; then it shows the code.
 
 How to work
-1. Make an empty file pegs.py in this folder and run: python -m unittest
+1. Run the tests: python -m unittest
+   They fail, because pegs.py is missing. Make it in this folder, first as an empty file.
 2. Make one test pass after the other: chosen code, valid and bad guesses, then the score.
 3. Write game.py and run: python game.py
 4. Compare with our solution in solutions/pegs only after your own version runs.
