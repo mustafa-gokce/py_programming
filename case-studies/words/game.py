@@ -36,8 +36,13 @@ def play(secret: str) -> int:
 def main() -> None:
     """
     Play one game with a random hidden word, save its result and show the statistics of all games.
+    With a damaged results file no game starts, and the file stays as it is.
     """
-    all_results = results.load_results(results.RESULTS_FILE)
+    try:
+        all_results = results.load_results(results.RESULTS_FILE)
+    except ValueError as error:
+        print(error)
+        return
     all_results.append(play(wordlist.choose_word()))
     results.save_results(path=results.RESULTS_FILE, all_results=all_results)
     print(results.get_summary(all_results))
