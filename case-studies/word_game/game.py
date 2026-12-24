@@ -3,6 +3,7 @@ Word game: guess the hidden word.
 """
 
 import marks
+import results
 import settings
 import wordlist
 
@@ -45,10 +46,13 @@ def play(secret: str) -> int:
 
 def main() -> None:
     """
-    Play one game with a random hidden word.
+    Play one game with a random hidden word, and save its result.
     """
-    # play one game, its number of guesses is not kept
-    _ = play(wordlist.choose_word())
+    all_results = results.load_results(settings.RESULTS_FILE)
+
+    # play one game and save its result
+    all_results.append(play(wordlist.choose_word()))
+    results.save_results(path=settings.RESULTS_FILE, all_results=all_results)
 
 
 if __name__ == "__main__":
