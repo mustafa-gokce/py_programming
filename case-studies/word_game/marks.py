@@ -11,14 +11,21 @@ def get_marks(secret: str, guess: str) -> str:
     """
     Get one mark for each letter of the guess.
     """
-    marks = ""
+    marks = [MARK_MISSING] * len(guess)
+    letters_left: list[str] = []
+
+    # mark the right positions and collect the letters left over
     for place, letter in enumerate(guess):
         if letter == secret[place]:
-            marks += MARK_RIGHT
-        elif letter in secret:
-            marks += MARK_OTHER
+            marks[place] = MARK_RIGHT
         else:
-            marks += MARK_MISSING
+            letters_left.append(secret[place])
 
-    # expose the marks
-    return marks
+    # mark the other positions, each letter left over counts once
+    for place, letter in enumerate(guess):
+        if marks[place] != MARK_RIGHT and letter in letters_left:
+            marks[place] = MARK_OTHER
+            letters_left.remove(letter)
+
+    # expose the marks as one string
+    return "".join(marks)
