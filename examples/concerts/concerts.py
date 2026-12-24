@@ -1,13 +1,13 @@
 """
-Read concerts from a CSV file into records of a data class and list them by day and by price.
+List the concerts of a CSV file, by day or by price, with an optional price limit.
 """
 
+import argparse
 import csv
 import dataclasses
 import datetime
+import math
 import pathlib
-
-PRICE_LIMIT = 20.0
 
 
 @dataclasses.dataclass
@@ -75,33 +75,30 @@ def print_concerts(concerts: list[Concert], today: datetime.date) -> None:
 
 def main() -> None:
     """
-    Read the concerts and print them by day, then by price with the highest first.
-    Then print the names of all bands, and of those with a low price.
+    Read the file that the command names and print its concerts, as the options ask.
     """
-    concerts = read_concerts(pathlib.Path("concerts.csv"))
+    # a name without dashes is an argument that must be given, a name with dashes is an option
+    parser = argparse.ArgumentParser(description="List the concerts of a CSV file.")
+    parser.add_argument("file", help="CSV file with the columns band, day and price")
+    parser.add_argument("--below", type=float, default=math.inf, metavar="PRICE", help="only prices below PRICE")
+    parser.add_argument("--by-price", action="store_true", help="sort by price instead of by day")
+    arguments = parser.parse_args()
+
+    # arguments.file holds the text that was typed for file
+    concerts = read_concerts(pathlib.Path(arguments.file))
+
+    # without --below the limit is infinity, so every concert passes
+    chosen = [concert for concert in concerts if concert.price < arguments.below]
+
+    # --by-price becomes by_price, which is True only when the command has the option
+    if arguments.by_price:
+        chosen = sorted(chosen, key=get_price)
+    else:
+        chosen = sorted(chosen, key=get_day)
 
     # a fixed day instead of the real one, so that every run prints the same
     today = datetime.date(2027, 5, 1)
-
-    # sorted calls get_day for each concert and compares the days
-    by_day = sorted(concerts, key=get_day)
-    print("By day:")
-    print_concerts(concerts=by_day, today=today)
-
-    # reverse=True turns the order around, so the highest price comes first
-    by_price = sorted(concerts, key=get_price, reverse=True)
-    print("By price, highest first:")
-    print_concerts(concerts=by_price, today=today)
-
-    # a loop inside square brackets builds a new list, here with one name for each concert
-    bands = [concert.band for concert in concerts]
-    print("All bands:")
-    print(bands)
-
-    # with if at the end, only the concerts that pass the condition give their name
-    cheap_bands = [concert.band for concert in concerts if concert.price < PRICE_LIMIT]
-    print(f"Bands below {PRICE_LIMIT:.2f}:")
-    print(cheap_bands)
+    print_concerts(concerts=chosen, today=today)
 
 
 if __name__ == "__main__":
