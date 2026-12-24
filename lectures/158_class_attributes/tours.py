@@ -2,7 +2,9 @@
 Plan guided tours with a limited number of seats.
 """
 
-TOUR_LINES = ("Harbour; Monday; 12", "Old Town; Friday; 20")  # title, day and seats
+# title, day and seats, the third line has a tour that is planned already
+TOUR_LINES = ("Harbour; Monday; 12", "Old Town; Friday; 20", "Harbour; Monday; 16")
+
 VISITORS = ("Ada", "Ben")  # people who sign up for the first tour
 
 
@@ -35,6 +37,23 @@ class Tour:
 
         # expose the tour, cls is the class itself
         return cls(title=title, day=day, seats=int(seats))
+
+    def __len__(self) -> int:
+        """
+        Get how many people take part.
+        """
+        return len(self._names)
+
+    def __eq__(self, other: object) -> bool:
+        """
+        Get whether both tours have the same title and the same day.
+        """
+        # other must be a tour too, not a number or a text
+        if not isinstance(other, Tour):
+            return False
+
+        # expose the answer, the seats play no part
+        return self.title == other.title and self.day == other.day
 
     @property
     def title(self) -> str:
@@ -103,22 +122,51 @@ class Tour:
         # expose the line
         return f"{self.number}: {self.title}, {self.day}, {seats_as_text}"
 
+    def __repr__(self) -> str:
+        """
+        Get the text that a list shows for a tour.
+        """
+        return f'Tour("{self.title}", "{self.day}", {self.seats})'
+
+
+def add_tour(planned_tours: list[Tour], new_tour: Tour) -> bool:
+    """
+    Add a tour that is not planned yet, and get whether it was added.
+    """
+    # the tour must be new, in compares each one with the == of our class
+    if new_tour in planned_tours:
+        return False
+
+    # add the tour
+    planned_tours.append(new_tour)
+
+    # expose the success
+    return True
+
 
 def main() -> None:
     """
-    Create the tours, sign up the visitors for the first one, and print all tours.
+    Create each tour only once, sign up the visitors for the first one, and print all.
     """
     tours = [Tour(title="Tower", day="Sunday", seats=2)]
-    tours.extend([Tour.from_text(line) for line in TOUR_LINES])
+
+    # add the tours, one that is planned already is only named
+    for line in TOUR_LINES:
+        new_tour = Tour.from_text(line)
+        if not add_tour(planned_tours=tours, new_tour=new_tour):
+            print(f"Planned already: {new_tour.title}, {new_tour.day}")
 
     # sign up the visitors, the first tour is full then
     for name in VISITORS:
         tours[0].sign_up(name)
 
-    # show the tours and the number that comes next
+    # show the tours, then how many people take part in the first one
     for tour in tours:
         print(tour)
-    print(f"Next number: {Tour.next_number}")
+    print(f"People on the first tour: {len(tours[0])}")
+
+    # show the full tours, a list prints its objects with __repr__
+    print(f"Full tours: {[tour for tour in tours if tour.free_seats == 0]}")
 
 
 if __name__ == "__main__":
