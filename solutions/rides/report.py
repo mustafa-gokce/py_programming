@@ -15,7 +15,8 @@ def get_text(totals: dict[str, tuple[float, int]]) -> str:
     """
     lines = ["month        km   km/h"]
     total = 0.0
-    for month, (km, minutes) in totals.items():
+    for month, amounts in totals.items():
+        km, minutes = amounts
         total += km
 
         # the speed of a month comes from all its kilometres and all its minutes
