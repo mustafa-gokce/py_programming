@@ -7,12 +7,16 @@ is at the end of that lecture. You can also use the programs without the videos.
 ## Get the code
 
 ```
-git clone https://github.com/mustafa-gokce/py_programming.git
-cd py_programming
+git clone https://github.com/mustafa-gokce/py_programming.git course-code
+cd course-code
 ```
 
-This needs Git, on Ubuntu you install it with `sudo apt install git`. Without Git you can download a ZIP file with the
-newest state from the page of the repository on GitHub, under the button "Code". The ZIP file has no tags.
+The copy goes into a folder `course-code`, because in the course you make a folder `py_programming` for your own
+programs.
+
+You need Git for this: on Ubuntu you install it with `sudo apt install git`, on Windows with the installer from
+git-scm.com. Without Git you can download a ZIP file with the newest state from the page of the repository on GitHub,
+under the button "Code". The ZIP file has no tags.
 
 ## What is where
 
@@ -32,6 +36,7 @@ lecture 52. Not every lecture adds code.
 
 You need Python 3.12 or newer, the programs use only its standard library. The videos use Python 3.15. `python --version`
 shows what you have. When Ubuntu knows only `python3`, the command `sudo apt install python-is-python3` adds `python`.
+On Windows the Python install manager from python.org brings `python`.
 
 The first program stands in `lectures/005_print`:
 
